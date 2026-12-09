@@ -39,7 +39,7 @@ Joint-Embedding Predictive Architectures (JEPA) learn representations by predict
 another. LeJEPA [1] adds a single regulariser, SIGReg, that pushes the embedding distribution towards an isotropic
 Gaussian. The authors argue this is optimal when the downstream task is unknown.
 
-**Origin of the idea.**¹ The starting point was the observation that biological representations are not isotropic.
+**Origin of the idea.** ¹ The starting point was the observation that biological representations are not isotropic.
 Neural activity is sparse and heavy-tailed, and the cortex is divided into specialised areas. Classic work showed that
 imposing only sparsity yields V1-like edge filters [2]. That led to the hypothesis below.
 
