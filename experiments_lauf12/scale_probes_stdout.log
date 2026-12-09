@@ -1,0 +1,9 @@
+[WARNING] Unexpected error running offload-arch: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert
+== baseline_s0
+  h_lin_posy 0.248 max layer 0.477 z_lin 0.025 pca10 0.001 fft {'argmax_hit': 0.023, 'target_frac': 0.0046}
+== baseline_s1
+  h_lin_posy 0.396 max layer 0.637 z_lin 0.023 pca10 0.001 fft {'argmax_hit': 0.0, 'target_frac': 0.004}
+== split_uniform_s0
+  h_lin_posy 0.051 max layer 0.12 z_lin 0.027 pca10 0.001 fft {'argmax_hit': 0.008, 'target_frac': 0.0045}
+== split_uniform_s1
+  h_lin_posy 0.053 max layer 0.16 z_lin 0.024 pca10 0.002 fft {'argmax_hit': 0.023, 'target_frac': 0.0045}

@@ -1,0 +1,21 @@
+[WARNING] Unexpected error running offload-arch: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert
+== wired seed 0
+  [wired s0] 500/4000 loss 0.3292 (1.0min)
+  [wired s0] 1000/4000 loss 0.2174 (1.8min)
+  [wired s0] 1500/4000 loss 0.1851 (2.7min)
+  [wired s0] 2000/4000 loss 0.1770 (3.5min)
+  [wired s0] 2500/4000 loss 0.1913 (4.3min)
+  [wired s0] 3000/4000 loss 0.1408 (5.1min)
+  [wired s0] 3500/4000 loss 0.1702 (6.0min)
+  [wired s0] 4000/4000 loss 0.1512 (6.8min)
+   mcc 0.338 full_posy +0.116 h_posy -0.151
+== wired seed 1
+  [wired s1] 500/4000 loss 0.3474 (0.9min)
+  [wired s1] 1000/4000 loss 0.2839 (1.7min)
+  [wired s1] 1500/4000 loss 0.1995 (2.5min)
+  [wired s1] 2000/4000 loss 0.1706 (3.3min)
+  [wired s1] 2500/4000 loss 0.1423 (4.2min)
+  [wired s1] 3000/4000 loss 0.1526 (5.0min)
+  [wired s1] 3500/4000 loss 0.1627 (5.8min)
+  [wired s1] 4000/4000 loss 0.1509 (6.6min)
+   mcc 0.285 full_posy +0.116 h_posy -0.095

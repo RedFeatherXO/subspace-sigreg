@@ -1,0 +1,37 @@
+{
+  "img_size": 32,
+  "proj_hidden": 128,
+  "z_dim": 64,
+  "fac_dim": 5,
+  "batch_per_domain": 32,
+  "n_views": 2,
+  "steps": 30,
+  "warmup_steps": 3,
+  "lr": 0.0005,
+  "weight_decay": 0.05,
+  "lam": 0.05,
+  "sigreg_dirs": 256,
+  "fac_weight": 1.0,
+  "indep_weight": 1.0,
+  "log_every": 5,
+  "ckpt_every": 10,
+  "eval_cifar_train": 50000,
+  "eval_cifar_test": 10000,
+  "eval_shapes": 1500,
+  "seeds": [
+    0
+  ],
+  "shapes_only": true,
+  "views": "jitter",
+  "jitter_step": 0.05,
+  "pixel_noise": 0.03,
+  "fac_head": true,
+  "shuffle_indep": true,
+  "conditions": [
+    "baseline",
+    "split_free",
+    "split_gauss",
+    "split_uniform"
+  ],
+  "amp": false
+}

@@ -1,0 +1,30 @@
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  attn_output = scaled_dot_product_attention(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  attn_output = scaled_dot_product_attention(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>\experiments_lauf17\v17_formbar.py", line 162, in <module>
+    main()
+  File "<PROJECT_ROOT>\experiments_lauf17\v17_formbar.py", line 158, in main
+    print(f"   mcc {r['sub_mcc']:.3f} h_posy {r['h_mlp_r2_pos_y']:+.3f} z_posy {r['z_lin_posy']:+.3f} kurt_pos {r['kurt_pos_axis']:+.2f} per_axis {r['per_axis']}", flush=True)
+                                                                                                                                                   ~^^^^^^^^^^^^
+KeyError: 'per_axis'
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  attn_output = scaled_dot_product_attention(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  attn_output = scaled_dot_product_attention(
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>\experiments_lauf17\v17_formbar.py", line 162, in <module>
+    main()
+  File "<PROJECT_ROOT>\experiments_lauf17\v17_formbar.py", line 158, in main
+    print(f"   mcc {r['sub_mcc']:.3f} h_posy {r['h_mlp_r2_pos_y']:+.3f} z_posy {r['z_lin_posy']:+.3f} kurt_pos {r['kurt_pos_axis']:+.2f} per_axis {r['per_axis_corr']}", flush=True)
+                                                                                                                                                   ^^^^^^^^^^^^^
+KeyError: 'per_axis'
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  attn_output = scaled_dot_product_attention(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  attn_output = scaled_dot_product_attention(

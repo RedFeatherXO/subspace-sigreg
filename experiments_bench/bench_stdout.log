@@ -1,0 +1,5 @@
+== dinov2_vits14
+   dinov2_vits14: pos_y +0.987 pos_x +0.974 scale +0.955 hue +0.996 bg +0.996 shape 1.000 cifar 1.000
+== ours (results_v3_pilot/baseline_s0/ckpt.pt)
+   ours: pos_y -0.003 pos_x -0.015 scale +0.566 cifar 0.388
+saved -> experiments_bench/bench_results.json

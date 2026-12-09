@@ -1,0 +1,7 @@
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py:1357: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\b\pytorch\c10/hip/HIPAllocatorConfig.h:36.)
+  return t.to(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\transformer.py:902: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  return torch._transformer_encoder_layer_fwd(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\transformer.py:902: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  return torch._transformer_encoder_layer_fwd(
+[W1204 21:52:34.000000000 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())

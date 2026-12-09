@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schubladen im Latentraum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: technical findings for one curious engineer
+   IDEA a lab bench readout: six instrument gauges side by side, then the wiring chart behind them
+   PICTURE six histograms of the drawers (the actual filling) with the target shape drawn over them
+   COLOUR deep green ground for the first band, lime-white panels, coral for "mixed", teal-green for "pure"
+   TYPE Inter Tight 700 headings + Inter text
+   LAYOUT finding + model switch on top, six gauges full width below; then matrix beside scatter; then the cloud */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201c,#e6efe9);--mute:light-dark(#53635e,#9db0a9);--rule:light-dark(#d7e2dd,#26342f);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--teal:light-dark(#0a7a63,#5fd0b0);--panel:light-dark(#f4f9f2,#141d1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.top{background:var(--green);color:#f2f8ee}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.2vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lead{max-width:68ch;margin:0 0 18px;color:#d6e8dc}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #4f7f72;background:transparent;color:#f2f8ee;cursor:pointer}
+.seg button:hover{background:#0b5a4d}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.seg button:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.gauges{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:10px}
+.g{background:#0a5548;border-radius:8px;padding:10px 10px 6px}
+.g .t{display:flex;justify-content:space-between;font-size:13px;color:#cfe3d6}
+.g .t b{color:#fff;font-weight:600}
+.g svg{display:block;width:100%;height:110px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;font-size:14px;color:#d6e8dc}
+.meta strong{font:700 22px "Inter Tight",sans-serif;color:#fff;margin-right:6px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+table.hm{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.hm th{font-weight:500;color:var(--mute);text-align:center;padding:2px}
+.hm th.r{text-align:left;white-space:nowrap}
+.hm td{text-align:center;height:38px;border-radius:5px;font-variant-numeric:tabular-nums;font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+select{font:16px Inter,sans-serif;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.fig{position:relative;height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+#load{color:#cfe3d6}
+@media(max-width:900px){.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.g svg{height:90px}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+  <h1 id="ttl">Schubladen im Latentraum</h1>
+  <p class="lead"><span id="subl"></span>. Die gestrichelte Linie zeigt die Zielform der Regel.</p>
+  <div class="seg" role="group" aria-label="Modell wählen" id="seg"></div>
+  <div class="gauges" id="gauges"><p id="load">Lade Daten …</p></div>
+  <div class="meta" id="meta"></div>
+</div></section>
+
+<section class="band"><div class="wrap grid2">
+  <div class="card">
+    <h2>Was steckt in welcher Schublade?</h2>
+    <p class="sub">Korrelation jeder Schublade mit jeder Eigenschaft. Sauber wäre: pro Zeile genau ein kräftiges Feld.</p>
+    <div class="scroll"><table class="hm" id="hm"></table></div>
+    <div class="key"><span><i class="sw" style="background:var(--teal)"></i>steigt mit der Eigenschaft</span><span><i class="sw" style="background:var(--coral)"></i>fällt mit der Eigenschaft</span></div>
+  </div>
+  <div class="card">
+    <h2>Schublade gegen Eigenschaft</h2>
+    <p class="sub">Jeder Punkt ist ein Bild. Ein schmales, schräges Band heißt: Die Schublade trägt diese Eigenschaft.</p>
+    <div class="ctl">
+      <label for="ax">Schublade <select id="ax"></select></label>
+      <label for="fx">Eigenschaft <select id="fx"></select></label>
+    </div>
+    <div class="fig"><svg id="sc" role="img" aria-label="Streudiagramm"></svg></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div>
+    <h2>Die ganze Wolke von oben</h2>
+    <p class="sub">Die zwei Hauptrichtungen aller Zahlen, eingefärbt nach einer Eigenschaft. Bildet die Farbe einen klaren Verlauf, ist die Eigenschaft in dieser Ebene sichtbar.</p>
+    <div class="ctl">
+      <label for="lv">Ebene <select id="lv"><option value="pca">z (64 Zahlen, nach dem Projektor)</option><option value="pca_h">h (192 Zahlen, im Backbone)</option></select></label>
+      <label for="cf">Färben nach <select id="cf"></select></label>
+    </div>
+    <p class="note" id="evn"></p>
+    <p class="note">Hinweis: Zwei Hauptrichtungen zeigen nur einen kleinen Teil eines 64- bzw. 192-dimensionalen Raums. Fehlt ein Verlauf, kann die Eigenschaft trotzdem in anderen Richtungen stecken.</p>
+  </div>
+  <div class="card"><div class="fig" style="height:380px"><svg id="pc" role="img" aria-label="Wolke"></svg></div>
+    <div class="key"><span><i class="sw" style="background:#ff6f59"></i>niedriger Wert</span><span><i class="sw" style="background:#0a7a63"></i>hoher Wert</span></div>
+  </div>
+</div></section>
+
+<script>window.__DATA__={"title": "Lauf 5: delta_baseline 10k steps", "sub": "5 Seeds x 10000 steps + delta_uniform Kontrolle, 32px AMP", "factors": ["scale", "pos_x", "pos_y", "hue", "bg"], "fac_dim": 5, "z_dim": 64, "f": [], "shape": [], "conds": [["delta_baseline", "delta_baseline", "uniform"], ["delta_uniform", "delta_uniform", "uniform"]], "cond": {"delta_baseline": {"hist": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "corr": [[-0.0012000000000000001, -0.0021999999999999997, -0.0013999999999999956, -0.0848, -0.013599999999999992], [-0.0024, 0.003, 0.0534, 0.0994, 0.1578], [0.0264, -0.0044, -0.1046, -0.08479999999999999, 0.1204], [0.0011999999999999984, 0.0026, -0.025599999999999998, -0.0548, -0.0716], [0.008199999999999999, -0.0048, -0.0494, -0.0214, 0.1392]], "sub": [], "pca": [], "h": [], "ev": [0.1, 0.1, 0.1, 0.1, 0.1], "kurt": 0.0, "mcc": 0.19409069882705807, "dep": 0.8018467712402344, "h_posy": 0.9963163375854492}, "delta_uniform": {"hist": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], "corr": [[-0.07650000000000001, -0.003, -0.006, -0.20900000000000002, 0.10600000000000001], [-0.12, -0.0005, 0.0015, -0.135, -0.151], [-0.19649999999999998, 0.0015, 0.0025, 0.157, -0.012999999999999998], [0.0965, 0.0034999999999999996, 0.0015, -0.07200000000000001, -0.14450000000000002], [0.2235, 0.0029999999999999996, 0.0024999999999999996, 0.2915, 0.237]], "sub": [], "pca": [], "h": [], "ev": [0.1, 0.1, 0.1, 0.1, 0.1], "kurt": 0.0, "mcc": 0.24155045333318415, "dep": 0.7560146212577821, "h_posy": 0.20104578137397766}}};</script>
+<script>
+{
+let COND=[],TGT={};
+const FL={scale:"Größe",pos_x:"Position x",pos_y:"Position y",hue:"Farbton",bg:"Hintergrund"};
+let D=null,cur="split_uniform";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function buildSeg(){$("seg").innerHTML=COND.map(([k,l])=>`<button type="button" data-k="${esc(k)}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("");}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;
+  for(const x of $("seg").children)x.setAttribute("aria-pressed",x.dataset.k===cur);renderAll();});
+
+function gauss(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function renderGauges(){
+  const c=D.cond[cur],N=3000,bw=0.2,S3=Math.sqrt(3);
+  $("gauges").innerHTML=c.hist.map((h,j)=>{
+    const W=200,H=110,pad=4,ymax=0.62;
+    const dens=h.map(v=>v/(N*bw));
+    const bars=dens.map((d,i)=>{const x=pad+i*(W-2*pad)/30,w=(W-2*pad)/30-1,y=H-12-Math.min(d,ymax)/ymax*(H-20);return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(H-12-y).toFixed(1)}" fill="#e6f5c8" rx="1"/>`}).join("");
+    const X=v=>pad+(v+3)/6*(W-2*pad),Y=d=>H-12-d/ymax*(H-20);
+    let tgt="";
+    const tk=TGT[cur];
+    if(tk==="uniform"){const yy=Y(1/(2*S3)).toFixed(1);tgt=`<path d="M${X(-3)} ${H-12} L${X(-S3)} ${H-12} L${X(-S3)} ${yy} L${X(S3)} ${yy} L${X(S3)} ${H-12} L${X(3)} ${H-12}" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="4 3"/>`}
+    else if(tk==="gaussian"){let p="";for(let i=0;i<=60;i++){const v=-3+i*0.1;p+=(i?"L":"M")+X(v).toFixed(1)+" "+Y(gauss(v)).toFixed(1)+" "}tgt=`<path d="${p}" fill="none" stroke="#ff6f59" stroke-width="2" stroke-dasharray="4 3"/>`}
+    const top=c.corr[j].map((v,i)=>[Math.abs(v),i]).sort((a,b)=>b[0]-a[0])[0];
+    return `<div class="g"><div class="t"><b>Schublade ${j+1}</b><span>${esc(FL[D.factors[top[1]]])} ${top[0].toFixed(2)}</span></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bars}${tgt}<line x1="${pad}" x2="${W-pad}" y1="${H-12}" y2="${H-12}" stroke="#4f7f72"/></svg></div>`}).join("");
+  const k=c.kurt;
+  $("meta").innerHTML=`<span><strong>${k.toFixed(2)}</strong>Kurtosis der 6 Schubladen (Gleichverteilung −1,2, Glocke 0)</span><span><strong>${maxPerRow(c.corr)}</strong>stärkste Korrelation einer Schublade mit einer einzelnen Eigenschaft</span>`;
+}
+function maxPerRow(m){let mx=0;for(const r of m)for(const v of r)mx=Math.max(mx,Math.abs(v));return mx.toFixed(2)}
+
+function renderHM(){
+  const c=D.cond[cur];
+  const head=`<tr><th></th>${D.factors.map(f=>`<th>${esc(FL[f])}</th>`).join("")}</tr>`;
+  const rows=c.corr.map((r,j)=>`<tr><th class="r">Schublade ${j+1}</th>${r.map(v=>{const a=Math.min(1,Math.abs(v)/0.8);const col=v>=0?"var(--teal)":"var(--coral)";const ink=a>0.55?"#fff":"var(--ink)";return `<td style="background:color-mix(in srgb,${col} ${Math.round(a*100)}%,transparent);color:${ink}">${v.toFixed(2)}</td>`}).join("")}</tr>`).join("");
+  $("hm").innerHTML=head+rows;
+}
+
+function scatter(svg,pts,xl,yl,colorFn){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const m={l:40,r:12,t:10,b:34};
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=v=>m.l+(v-x0)/((x1-x0)||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/((y1-y0)||1)*(H-m.t-m.b);
+  const dots=pts.map((p,i)=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.4" fill="${colorFn(i)}" fill-opacity=".7"/>`).join("");
+  svg.innerHTML=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="currentColor" stroke-opacity=".25"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="currentColor" stroke-opacity=".25"/>${dots}<text x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle">${esc(xl)}</text><text x="12" y="${(m.t+H-m.b)/2}" text-anchor="middle" transform="rotate(-90 12 ${(m.t+H-m.b)/2})">${esc(yl)}</text>`;
+}
+function lerpColor(t){const a=[255,111,89],b=[10,122,99];return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`}
+
+function renderSC(){
+  const c=D.cond[cur],ax=+$("ax").value,fi=+$("fx").value;
+  const pts=c.sub.map((s,i)=>[D.f[i][fi],s[ax]]);
+  scatter($("sc"),pts,FL[D.factors[fi]]+" (niedrig → hoch)","Schublade "+(ax+1),()=>getComputedStyle($("sc")).color||"#0a7a63");
+}
+function renderPC(){
+  const c=D.cond[cur],lv=$("lv").value,fi=+$("cf").value;
+  scatter($("pc"),c[lv],"Hauptrichtung 1","Hauptrichtung 2",i=>lerpColor(D.f[i][fi]));
+  const ev=c.ev;$("evn").textContent=lv==="pca"?`Die zwei gezeigten Richtungen erklären ${Math.round((ev[0]+ev[1])*100)} % der Streuung von z.`:"Für h wird dieselbe Darstellung aus den 192 Backbone-Zahlen berechnet.";
+}
+function renderAll(){renderGauges();renderHM();renderSC();renderPC()}
+
+(window.__DATA__?Promise.resolve(window.__DATA__):fetch("data.json").then(r=>r.json())).then(d=>{
+  D=d;
+  COND=(d.conds||[["untrained","Untrainiert","none"],["baseline","A Baseline","gaussian"],["split_gauss","B Gauss","gaussian"],["split_uniform","C Gleichverteilt","uniform"]]);
+  TGT=Object.fromEntries(COND.map(c=>[c[0],c[2]]));
+  if(!D.cond[cur])cur=COND[COND.length-1][0];
+  if(d.title){$("ttl").textContent=d.title;document.title=d.title}
+  $("subl").textContent=d.sub||"So sind die reservierten Schubladen gefüllt, gemessen an 3.000 neuen Formen-Bildern";
+  const nf=d.fac_dim||6;document.documentElement.style.setProperty("--n",nf);
+  buildSeg();
+  $("ax").innerHTML=[...Array(nf).keys()].map(j=>`<option value="${j}">${j+1}</option>`).join("");
+  const fo=D.factors.map((f,i)=>`<option value="${i}">${esc(FL[f])}</option>`).join("");
+  $("fx").innerHTML=fo;$("cf").innerHTML=fo;$("fx").value="3";$("cf").value="1";
+  for(const id of ["ax","fx"])$(id).addEventListener("change",renderSC);
+  for(const id of ["lv","cf"])$(id).addEventListener("change",renderPC);
+  renderAll();
+  const ro=new ResizeObserver(()=>{renderSC();renderPC()});ro.observe($("sc"));ro.observe($("pc"));
+}).catch(()=>{$("load").textContent="Daten konnten nicht geladen werden."});
+document.querySelector(".card .fig").style.color="var(--teal)";
+}
+</script>
+</body>
+</html>

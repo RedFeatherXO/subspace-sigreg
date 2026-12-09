@@ -1,0 +1,22 @@
+{
+  "ckpt": "experiments_lauf9/results_v9_10k/delta_matched_s0/ckpt.pt",
+  "n": 8000,
+  "base": {
+    "h_lin_posy": 0.109,
+    "z_lin_posy": 0.009,
+    "zfac_lin_posy": 0.001
+  },
+  "W_response_to_posdir": [
+    0.0015,
+    -0.0022,
+    0.0007,
+    -0.0022,
+    0.0021
+  ],
+  "posdir_norm_in_h": 0.0,
+  "posdir_corr_h_v_posy": 0.326,
+  "appended_row_lin_r2_posy": 0.197,
+  "null_random_row_lin_r2": 0.0,
+  "shuffled_W_rows_lin_r2_posy": 0.0,
+  "orig_posrow_lin_r2": 0.0
+}

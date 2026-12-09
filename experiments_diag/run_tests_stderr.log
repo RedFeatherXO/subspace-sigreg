@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "<PROJECT_ROOT>\experiments_diag\run_tests.py", line 112, in <module>
+    main()
+  File "<PROJECT_ROOT>\experiments_diag\run_tests.py", line 101, in main
+    do("p4_rule", cond, seed, lam=lam, noise=0.02)
+  File "<PROJECT_ROOT>\experiments_diag\run_tests.py", line 60, in do
+    r = run_one(cond, seed, steps=kw.pop("steps", STEPS), lam=kw.get("lam", 0.05),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\experiments_diag\toy2_ext.py", line 144, in run_one
+    reg = (rule_ext(z1, cond, gamma, s=s) + rule_ext(z2, cond, gamma, s=s2)) / 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\experiments_diag\toy2_ext.py", line 111, in rule_ext
+    r = quantile_match(z, KINDS)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\experiments_diag\toy2_ext.py", line 86, in quantile_match
+    q_theo = _theoretical_quantiles(kind, n, z.device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\experiments_diag\toy2_ext.py", line 68, in _theoretical_quantiles
+    return p * 2 * SQRT3 - SQRT3
+                   ^^^^^
+NameError: name 'SQRT3' is not defined

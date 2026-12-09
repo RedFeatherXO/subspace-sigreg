@@ -1,0 +1,18 @@
+v7 seed 0\ckpt.pt
+v7 seed 1\ckpt.pt
+v7 seed 2\ckpt.pt
+v7 seed 3\ckpt.pt
+v7 seed 4\ckpt.pt
+v9 seed 0\ckpt.pt
+v9 seed 1\ckpt.pt
+v9 seed 2\ckpt.pt
+== v7_night_dsprites
+  s0\ckpt.pt {'h_mlp_shape': 0.883, 'h_lin_shape': 0.457, 'z_lin_shape': 0.634, 'h_mlp_scale': 0.939, 'h_lin_scale': 0.707, 'z_lin_scale': 0.847, 'h_mlp_orient': -0.193, 'h_lin_orient': 0.009} fft {'freq': 7, 'argmax_hit': 0.031, 'target_frac': 0.0061}
+  s1\ckpt.pt {'h_mlp_shape': 0.936, 'h_lin_shape': 0.575, 'z_lin_shape': 0.841, 'h_mlp_scale': 0.951, 'h_lin_scale': 0.727, 'z_lin_scale': 0.916, 'h_mlp_orient': -0.153, 'h_lin_orient': 0.006} fft {'freq': 7, 'argmax_hit': 0.266, 'target_frac': 0.0085}
+  s2\ckpt.pt {'h_mlp_shape': 0.957, 'h_lin_shape': 0.721, 'z_lin_shape': 0.88, 'h_mlp_scale': 0.98, 'h_lin_scale': 0.831, 'z_lin_scale': 0.941, 'h_mlp_orient': -0.121, 'h_lin_orient': 0.015} fft {'freq': 7, 'argmax_hit': 0.031, 'target_frac': 0.0053}
+  s3\ckpt.pt {'h_mlp_shape': 0.971, 'h_lin_shape': 0.692, 'z_lin_shape': 0.885, 'h_mlp_scale': 0.981, 'h_lin_scale': 0.79, 'z_lin_scale': 0.94, 'h_mlp_orient': -0.047, 'h_lin_orient': 0.015} fft {'freq': 7, 'argmax_hit': 0.0, 'target_frac': 0.005}
+  s4\ckpt.pt {'h_mlp_shape': 0.87, 'h_lin_shape': 0.352, 'z_lin_shape': 0.67, 'h_mlp_scale': 0.924, 'h_lin_scale': 0.687, 'z_lin_scale': 0.828, 'h_mlp_orient': -0.194, 'h_lin_orient': 0.006} fft {'freq': 7, 'argmax_hit': 0.531, 'target_frac': 0.0147}
+== v9_10k_mixed
+  s0\ckpt.pt {'h_mlp_scale': 0.661, 'h_lin_scale': 0.556, 'z_lin_scale': 0.532, 'h_mlp_pos_x': -0.029, 'h_lin_pos_x': 0.004, 'z_lin_pos_x': 0.003, 'h_mlp_pos_y': 0.118, 'h_lin_pos_y': 0.008} fft {'freq': 7, 'argmax_hit': 0.0, 'target_frac': 0.0036}
+  s1\ckpt.pt {'h_mlp_scale': 0.679, 'h_lin_scale': 0.572, 'z_lin_scale': 0.524, 'h_mlp_pos_x': -0.052, 'h_lin_pos_x': 0.01, 'z_lin_pos_x': 0.002, 'h_mlp_pos_y': -0.067, 'h_lin_pos_y': 0.036} fft {'freq': 7, 'argmax_hit': 0.0, 'target_frac': 0.0035}
+  s2\ckpt.pt {'h_mlp_scale': 0.678, 'h_lin_scale': 0.557, 'z_lin_scale': 0.526, 'h_mlp_pos_x': -0.035, 'h_lin_pos_x': 0.01, 'z_lin_pos_x': 0.003, 'h_mlp_pos_y': 0.19, 'h_lin_pos_y': 0.048} fft {'freq': 7, 'argmax_hit': 0.0, 'target_frac': 0.0037}

@@ -1,0 +1,7 @@
+2026-12-03T17:32:13 start results_v3_js005: -m jepa_subspace.run_all --preset v3 --amp --steps 5600 --seeds 0 1 --conditions baseline split_uniform --jitter-step 0.05 --out results_v3_js005
+2026-12-03T18:51:01 end results_v3_js005: exit 0
+2026-12-03T18:51:01 start results_v3_js015: -m jepa_subspace.run_all --preset v3 --amp --steps 5600 --seeds 0 1 --conditions baseline split_uniform --jitter-step 0.15 --out results_v3_js015
+2026-12-03T20:08:50 end results_v3_js015: exit 0
+2026-12-03T20:08:50 start results_v3_js030: -m jepa_subspace.run_all --preset v3 --amp --steps 5600 --seeds 0 1 --conditions baseline split_uniform --jitter-step 0.30 --out results_v3_js030
+2026-12-03T21:25:56 end results_v3_js030: exit 0
+2026-12-03T21:25:56 all done

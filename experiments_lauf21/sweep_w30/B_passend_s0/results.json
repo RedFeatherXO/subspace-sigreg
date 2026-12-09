@@ -1,0 +1,48 @@
+{
+  "condition": "B_passend",
+  "seed": 0,
+  "steps": 1000,
+  "world": "B",
+  "train_minutes": 1.8973292390505472,
+  "mcc_rank": 0.278,
+  "mcc_phys_pearson": 0.22,
+  "rank_per_factor": {
+    "scale": 0.015,
+    "pos_x": 0.002,
+    "pos_y": 0.022,
+    "hue": 0.59,
+    "bg": 0.761
+  },
+  "kurt_axes": [
+    4.94,
+    12.45,
+    10.53,
+    12.37,
+    11.28
+  ],
+  "phys_kurtosis": [
+    1.3,
+    -1.2,
+    -1.2,
+    -1.2,
+    1.26
+  ],
+  "h_mlp_r2_pos_y": -0.10266351699829102,
+  "h_mlp_r2_pos_x": -0.09691464900970459,
+  "sub_mcc_lat": null,
+  "zf_std": [
+    0.9758,
+    1.8636,
+    2.0054,
+    1.8577,
+    1.707
+  ],
+  "mlp_r2_h_scale": 0.3437883257865906,
+  "dcor_zf_zr": 0.3254,
+  "mlp_r2_fac_scale": 0.07167130708694458,
+  "mlp_r2_free_scale": 0.20938152074813843,
+  "mlp_r2_fac_hue": 0.7964528948068619,
+  "mlp_r2_free_hue": 0.93974619358778,
+  "mlp_r2_fac_bg": 0.9202372953295708,
+  "mlp_r2_free_bg": 0.9100592657923698
+}

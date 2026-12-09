@@ -1,0 +1,32 @@
+loading DINOv2 vits14 ...
+features ...
+dino_pca5_untrained: mcc 0.396
+dino_rand5_untrained: mcc 0.232
+dino     matched  s0  mcc 0.366  addr 0.50  dep 0.119  kurt [-1.0, -0.9, -1.0, 1.2, 1.2]
+dino     matched  s1  mcc 0.410  addr 0.00  dep 0.088  kurt [-1.1, -1.0, -1.0, 1.2, 1.3]
+dino     matched  s2  mcc 0.408  addr 0.00  dep 0.082  kurt [-1.0, -1.1, -0.9, 0.6, 1.5]
+dino     uniform  s0  mcc 0.497  addr 0.50  dep 0.173  kurt [-1.0, -1.0, -1.0, -1.1, -0.9]
+dino     uniform  s1  mcc 0.393  addr 0.50  dep 0.145  kurt [-1.0, -1.0, -1.1, -1.0, -1.0]
+dino     uniform  s2  mcc 0.407  addr 0.00  dep 0.186  kurt [-1.1, -1.1, -1.0, -1.1, -0.9]
+dino     noreg    s0  mcc 0.982  addr 1.00  dep -0.109  kurt [-1.1, -1.1, -1.1, -1.2, -1.2]
+dino     noreg    s1  mcc 0.983  addr 1.00  dep -0.119  kurt [-1.1, -1.2, -1.2, -1.2, -1.2]
+dino     noreg    s2  mcc 0.981  addr 1.00  dep -0.116  kurt [-1.1, -1.1, -1.2, -1.2, -1.2]
+ours_h   matched  s0  mcc 0.372  addr 0.00  dep 0.696  kurt [-1.1, -1.0, -1.1, -0.1, 0.1]
+ours_h   matched  s1  mcc 0.378  addr 0.00  dep 0.678  kurt [-1.1, -1.0, -0.9, 0.3, 0.4]
+ours_h   matched  s2  mcc 0.525  addr 0.00  dep 0.689  kurt [-0.8, -0.9, -1.0, 0.8, -0.2]
+ours_h   uniform  s0  mcc 0.387  addr 0.50  dep 0.721  kurt [-0.9, -1.0, -1.1, -1.1, -1.1]
+ours_h   uniform  s1  mcc 0.445  addr 0.50  dep 0.705  kurt [-0.9, -1.0, -1.0, -1.1, -0.9]
+ours_h   uniform  s2  mcc 0.429  addr 0.00  dep 0.726  kurt [-1.1, -1.0, -1.1, -1.1, -1.0]
+ours_h   noreg    s0  mcc 0.631  addr 1.00  dep 0.270  kurt [-1.0, 0.4, 0.3, -1.3, -1.3]
+ours_h   noreg    s1  mcc 0.636  addr 1.00  dep 0.233  kurt [-1.0, 0.6, 0.2, -1.3, -1.3]
+ours_h   noreg    s2  mcc 0.641  addr 1.00  dep 0.211  kurt [-1.0, 0.3, 0.3, -1.3, -1.3]
+random   matched  s0  mcc 0.021  addr 0.50  dep -0.207  kurt [0.0, 0.1, -0.1, -0.0, -0.0]
+random   matched  s1  mcc 0.021  addr 1.00  dep -0.193  kurt [0.0, -0.1, 0.1, -0.0, 0.1]
+random   matched  s2  mcc 0.022  addr 0.50  dep -0.214  kurt [0.0, 0.1, 0.0, -0.0, -0.0]
+random   uniform  s0  mcc 0.026  addr 0.00  dep -0.207  kurt [-0.0, 0.1, -0.1, -0.1, 0.0]
+random   uniform  s1  mcc 0.019  addr 0.50  dep -0.207  kurt [0.0, -0.2, 0.1, -0.2, -0.0]
+random   uniform  s2  mcc 0.023  addr 0.50  dep -0.217  kurt [-0.0, 0.1, -0.0, 0.1, 0.1]
+random   noreg    s0  mcc 0.018  addr 0.50  dep 0.016  kurt [0.1, -0.0, -0.1, -0.1, -0.1]
+random   noreg    s1  mcc 0.018  addr 0.50  dep 0.017  kurt [0.1, -0.0, -0.1, -0.1, -0.1]
+random   noreg    s2  mcc 0.018  addr 0.50  dep 0.019  kurt [0.1, -0.0, -0.1, -0.1, -0.1]
+saved -> experiments_bench/posthoc_results.json

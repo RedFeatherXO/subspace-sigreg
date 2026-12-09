@@ -1,0 +1,22 @@
+{
+  "n_sweep": 1024,
+  "freq": 13,
+  "seeds": {
+    "s0\\ckpt.pt": {
+      "argmax_hit": 0.0,
+      "target_frac": 0.0021
+    },
+    "s1\\ckpt.pt": {
+      "argmax_hit": 0.0,
+      "target_frac": 0.002
+    },
+    "s2\\ckpt.pt": {
+      "argmax_hit": 0.016,
+      "target_frac": 0.0021
+    }
+  },
+  "untrained": {
+    "argmax_hit": 0.0,
+    "target_frac": 0.0015
+  }
+}

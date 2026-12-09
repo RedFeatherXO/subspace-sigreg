@@ -1,0 +1,4 @@
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\transformer.py:902: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  return torch._transformer_encoder_layer_fwd(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\transformer.py:902: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  return torch._transformer_encoder_layer_fwd(

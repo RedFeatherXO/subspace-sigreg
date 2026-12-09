@@ -1,0 +1,45 @@
+{
+  "img_size": 32,
+  "vit": {
+    "img_size": 32,
+    "patch": 4,
+    "dim": 192,
+    "depth": 6,
+    "heads": 3
+  },
+  "proj_hidden": 512,
+  "z_dim": 256,
+  "fac_dim": 16,
+  "batch_per_domain": 128,
+  "n_views": 4,
+  "steps": 5600,
+  "warmup_steps": 500,
+  "lr": 0.0005,
+  "weight_decay": 0.05,
+  "lam": 0.05,
+  "sigreg_dirs": 256,
+  "fac_weight": 1.0,
+  "indep_weight": 1.0,
+  "log_every": 50,
+  "ckpt_every": 5600,
+  "eval_cifar_train": 50000,
+  "eval_cifar_test": 10000,
+  "eval_shapes": 20000,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "shuffle_indep": true,
+  "conditions": [
+    "baseline",
+    "split_free",
+    "split_uniform",
+    "split_laplace",
+    "split_uniform_all"
+  ],
+  "amp": true,
+  "shapes_only": false
+}

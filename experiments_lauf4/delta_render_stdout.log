@@ -1,0 +1,9 @@
+no_delta     s0  linR2 0.000  MCC 0.141  addr 0.50  dep -0.079
+no_delta     s1  linR2 0.000  MCC 0.117  addr 0.50  dep 0.030
+no_delta     s2  linR2 -0.000  MCC 0.167  addr 0.50  dep -0.001
+delta        s0  linR2 0.051  MCC 0.160  addr 0.50  dep 0.003
+delta        s1  linR2 0.058  MCC 0.157  addr 1.00  dep 0.006
+delta        s2  linR2 0.086  MCC 0.202  addr 0.00  dep -0.012
+delta_unif   s0  linR2 0.536  MCC 0.505  addr 0.00  dep 0.737
+delta_unif   s1  linR2 0.552  MCC 0.505  addr 0.50  dep 0.681
+delta_unif   s2  linR2 0.567  MCC 0.574  addr 0.50  dep 0.729

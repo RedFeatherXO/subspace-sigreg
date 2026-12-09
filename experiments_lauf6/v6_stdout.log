@@ -1,0 +1,24 @@
+== delta_uniform seed 0
+  [delta_uniform s0] 500/2000 loss 0.3165 (0.9min)
+  [delta_uniform s0] 1000/2000 loss 0.2127 (1.6min)
+  [delta_uniform s0] 1500/2000 loss 0.1727 (2.4min)
+  [delta_uniform s0] 2000/2000 loss 0.1981 (3.1min)
+   mcc 0.261 addr 0.50 h_posy -0.215 kurt [-1.18, -1.17, -1.14, -1.15, -1.08]
+== delta_matched seed 0
+  [delta_matched s0] 500/2000 loss 0.3121 (0.8min)
+  [delta_matched s0] 1000/2000 loss 0.2167 (1.6min)
+  [delta_matched s0] 1500/2000 loss 0.1776 (2.4min)
+  [delta_matched s0] 2000/2000 loss 0.1824 (3.2min)
+   mcc 0.329 addr 0.50 h_posy -0.219 kurt [1.03, -1.22, -1.18, -1.12, 1.5]
+== delta_uniform seed 1
+  [delta_uniform s1] 500/2000 loss 0.3578 (0.8min)
+  [delta_uniform s1] 1000/2000 loss 0.2423 (1.5min)
+  [delta_uniform s1] 1500/2000 loss 0.1839 (2.3min)
+  [delta_uniform s1] 2000/2000 loss 0.1609 (3.0min)
+   mcc 0.290 addr 1.00 h_posy -0.185 kurt [-1.15, -1.12, -1.11, -1.09, -1.13]
+== delta_matched seed 1
+  [delta_matched s1] 500/2000 loss 0.3349 (0.8min)
+  [delta_matched s1] 1000/2000 loss 0.2550 (1.6min)
+  [delta_matched s1] 1500/2000 loss 0.2018 (2.4min)
+  [delta_matched s1] 2000/2000 loss 0.1644 (3.2min)
+   mcc 0.347 addr 0.50 h_posy -0.288 kurt [1.8, -1.17, -1.21, -1.16, 1.5]

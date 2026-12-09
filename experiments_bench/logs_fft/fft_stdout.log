@@ -1,0 +1,6 @@
+loaded DINOv2 ...
+loaded DINOv2 ...
+dino_pca5 peaks pro Achse (erwartet [3, 5, 7, 11, 13] ): [[99, 20, 117, 32, 65], [123, 79, 65, 70, 127], [0, 0, 0, 0, 13], [0, 0, 0, 11, 0], [3, 0, 0, 0, 0]]
+dino_rand5 peaks pro Achse (erwartet [3, 5, 7, 11, 13] ): [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+pixels peaks pro Achse (erwartet [3, 5, 7, 11, 13] ): [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+saved -> experiments_bench/fft_results.json

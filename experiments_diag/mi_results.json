@@ -1,0 +1,45 @@
+[
+  {
+    "world": "mlp",
+    "noise": 0.02,
+    "strength": 1.5,
+    "d_x": 20,
+    "mi_nats": 4.430326461791992,
+    "mi_bits_total": 6.391610015946455,
+    "mi_bits_per_latent": 1.278322003189291
+  },
+  {
+    "world": "mlp",
+    "noise": 0.1,
+    "strength": 1.5,
+    "d_x": 20,
+    "mi_nats": 6.157920837402344,
+    "mi_bits_total": 8.884001854307174,
+    "mi_bits_per_latent": 1.7768003708614348
+  },
+  {
+    "world": "mlp",
+    "noise": 0.3,
+    "strength": 1.5,
+    "d_x": 20,
+    "mi_nats": 4.288894176483154,
+    "mi_bits_total": 6.187566359309802,
+    "mi_bits_per_latent": 1.2375132718619604
+  },
+  {
+    "world": "pixel",
+    "noise": 0.02,
+    "jitter": 0.05,
+    "mi_nats": 2.796787738800049,
+    "mi_bits_total": 4.034911801185888,
+    "mi_bits_per_latent": 0.8069823602371777
+  },
+  {
+    "world": "pixel",
+    "noise": 0.1,
+    "jitter": 0.05,
+    "mi_nats": 2.374514102935791,
+    "mi_bits_total": 3.4256997208263713,
+    "mi_bits_per_latent": 0.6851399441652742
+  }
+]

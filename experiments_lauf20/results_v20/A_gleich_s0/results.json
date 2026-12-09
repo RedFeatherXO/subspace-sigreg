@@ -1,0 +1,33 @@
+{
+  "condition": "A_gleich",
+  "seed": 0,
+  "steps": 5600,
+  "world": "A",
+  "train_minutes": 8.867482499281566,
+  "mcc_rank": 0.392,
+  "mcc_phys_pearson": 0.395,
+  "rank_per_factor": {
+    "scale": 0.503,
+    "pos_x": 0.001,
+    "pos_y": 0.023,
+    "hue": 0.639,
+    "bg": 0.792
+  },
+  "kurt_axes": [
+    -1.18,
+    -1.18,
+    -1.24,
+    -1.22,
+    -1.23
+  ],
+  "phys_kurtosis": [
+    -1.21,
+    -1.2,
+    -1.2,
+    -1.2,
+    -1.23
+  ],
+  "h_mlp_r2_pos_y": 0.06788009405136108,
+  "h_mlp_r2_pos_x": -0.1430513858795166,
+  "sub_mcc_lat": 0.3522661328315735
+}

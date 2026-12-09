@@ -1,0 +1,12 @@
+== delta_gauss seed 0
+  [delta_gauss s0] 500/2000 loss 0.3008 (1.0min)
+  [delta_gauss s0] 1000/2000 loss 0.2101 (1.9min)
+  [delta_gauss s0] 1500/2000 loss 0.1706 (2.9min)
+  [delta_gauss s0] 2000/2000 loss 0.1755 (3.8min)
+   mcc 0.274 addr 0.50 h_posy -0.195 kurt [-0.35, -0.27, -0.23, -0.43, -0.19]
+== delta_gauss seed 1
+  [delta_gauss s1] 500/2000 loss 0.3769 (0.9min)
+  [delta_gauss s1] 1000/2000 loss 0.2370 (1.8min)
+  [delta_gauss s1] 1500/2000 loss 0.1733 (2.7min)
+  [delta_gauss s1] 2000/2000 loss 0.1647 (3.6min)
+   mcc 0.279 addr 0.50 h_posy -0.204 kurt [-0.42, -0.28, -0.15, -0.38, -0.27]

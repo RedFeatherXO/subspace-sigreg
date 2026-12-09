@@ -1,0 +1,33 @@
+{
+  "condition": "delta_uniform",
+  "seed": 1,
+  "steps": 5600,
+  "world": "d",
+  "train_minutes": 9.289727063973745,
+  "mcc_rank": 0.254,
+  "mcc_phys_pearson": 0.253,
+  "rank_per_factor": {
+    "scale": 0.251,
+    "pos_x": 0.048,
+    "pos_y": 0.014,
+    "hue": 0.47,
+    "bg": 0.488
+  },
+  "kurt_axes": [
+    -1.13,
+    -1.14,
+    -1.22,
+    -1.15,
+    -1.12
+  ],
+  "phys_kurtosis": [
+    -1.21,
+    -1.2,
+    -1.2,
+    -1.2,
+    -1.23
+  ],
+  "h_mlp_r2_pos_y": -0.12077963352203369,
+  "h_mlp_r2_pos_x": -0.14223551750183105,
+  "sub_mcc_lat": null
+}

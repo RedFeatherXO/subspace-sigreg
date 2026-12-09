@@ -1,0 +1,18 @@
+== lam=0.01 start=0
+   mcc 0.335 h_posy -0.042 dep 0.521 kurt -0.21
+== lam=0.01 start=500
+   mcc 0.209 h_posy -0.031 dep 0.954 kurt -1.17
+== lam=0.01 start=2000
+   mcc 0.146 h_posy -0.016 dep 0.009 kurt +1.08
+== lam=0.05 start=0
+   mcc 0.395 h_posy +0.065 dep 0.257 kurt -0.63
+== lam=0.05 start=500
+   mcc 0.384 h_posy -0.076 dep -0.074 kurt -0.23
+== lam=0.05 start=2000
+   mcc 0.156 h_posy -0.019 dep 0.006 kurt +0.93
+== lam=0.2 start=0
+   mcc 0.319 h_posy -0.205 dep 0.537 kurt -0.32
+== lam=0.2 start=500
+   mcc 0.362 h_posy -0.120 dep 0.542 kurt -0.01
+== lam=0.2 start=2000
+   mcc 0.152 h_posy -0.014 dep 0.014 kurt +1.07

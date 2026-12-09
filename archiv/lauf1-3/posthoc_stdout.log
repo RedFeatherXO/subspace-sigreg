@@ -1,0 +1,27 @@
+[WARNING] Unexpected error running offload-arch: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert
+device: cuda
+results/untrained_s0: 54 s
+results/untrained_s1: 49 s
+results/untrained_s2: 49 s
+results/baseline_s0: 49 s
+results/baseline_s1: 49 s
+results/baseline_s2: 49 s
+results/split_gauss_s0: 49 s
+results/split_gauss_s1: 49 s
+results/split_gauss_s2: 49 s
+results/split_uniform_s0: 49 s
+results/split_uniform_s1: 49 s
+results/split_uniform_s2: 50 s
+results_shapes/untrained_s0: 0 s
+results_shapes/untrained_s1: 0 s
+results_shapes/untrained_s2: 0 s
+results_shapes/baseline_s0: 49 s
+results_shapes/baseline_s1: 49 s
+results_shapes/baseline_s2: 50 s
+results_shapes/split_gauss_s0: 51 s
+results_shapes/split_gauss_s1: 49 s
+results_shapes/split_gauss_s2: 49 s
+results_shapes/split_uniform_s0: 49 s
+results_shapes/split_uniform_s1: 49 s
+results_shapes/split_uniform_s2: 50 s
+done in 17.4 min -> posthoc\summary.md

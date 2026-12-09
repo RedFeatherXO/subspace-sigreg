@@ -1,0 +1,50 @@
+== lauf16 done, starte lauf17 formbar_matched 3 seeds 20000 ==
+== formbar_matched seed 0
+  [formbar_matched s0] 2000/20000 loss 0.1806 (3.3min)
+  [formbar_matched s0] 4000/20000 loss 0.1456 (6.6min)
+  [formbar_matched s0] 6000/20000 loss 0.1713 (9.9min)
+  [formbar_matched s0] 8000/20000 loss 0.1355 (13.1min)
+  [formbar_matched s0] 10000/20000 loss 0.1207 (16.4min)
+  [formbar_matched s0] 12000/20000 loss 0.1169 (19.6min)
+  [formbar_matched s0] 14000/20000 loss 0.1308 (22.9min)
+  [formbar_matched s0] 16000/20000 loss 0.1087 (26.1min)
+  [formbar_matched s0] 18000/20000 loss 0.0935 (29.4min)
+  [formbar_matched s0] 20000/20000 loss 0.1235 (32.7min)
+== kontrollarme ==
+== formbar_uniform seed 0
+  [formbar_uniform s0] 2000/20000 loss 0.1850 (3.3min)
+  [formbar_uniform s0] 4000/20000 loss 0.1329 (6.6min)
+  [formbar_uniform s0] 6000/20000 loss 0.1457 (9.9min)
+  [formbar_uniform s0] 8000/20000 loss 0.1337 (13.1min)
+  [formbar_uniform s0] 10000/20000 loss 0.1133 (16.4min)
+  [formbar_uniform s0] 12000/20000 loss 0.1268 (19.6min)
+  [formbar_uniform s0] 14000/20000 loss 0.1320 (22.9min)
+  [formbar_uniform s0] 16000/20000 loss 0.1014 (26.2min)
+  [formbar_uniform s0] 18000/20000 loss 0.0936 (29.5min)
+  [formbar_uniform s0] 20000/20000 loss 0.1211 (32.8min)
+V17 QUEUE DONE
+== formbar_matched seed 1
+  [formbar_matched s1] 2000/20000 loss 0.1528 (3.3min)
+  [formbar_matched s1] 4000/20000 loss 0.1337 (6.6min)
+  [formbar_matched s1] 6000/20000 loss 0.1630 (9.8min)
+  [formbar_matched s1] 8000/20000 loss 0.1800 (13.1min)
+  [formbar_matched s1] 10000/20000 loss 0.1300 (16.3min)
+  [formbar_matched s1] 12000/20000 loss 0.1111 (19.6min)
+  [formbar_matched s1] 14000/20000 loss 0.1220 (22.9min)
+  [formbar_matched s1] 16000/20000 loss 0.1283 (26.1min)
+  [formbar_matched s1] 18000/20000 loss 0.1141 (29.8min)
+  [formbar_matched s1] 20000/20000 loss 0.1186 (33.4min)
+   mcc 0.223 h_posy -0.295 z_posy +0.017 kurt_pos +1.72 per_axis {'scale': 0.336, 'pos_x': 0.027, 'pos_y': 0.022, 'hue': 0.513, 'bg': 0.276}
+== formbar_matched seed 2
+  [formbar_matched s2] 2000/20000 loss 0.1859 (3.5min)
+  [formbar_matched s2] 4000/20000 loss 0.1494 (7.1min)
+  [formbar_matched s2] 6000/20000 loss 0.1384 (10.7min)
+  [formbar_matched s2] 8000/20000 loss 0.1439 (14.2min)
+  [formbar_matched s2] 10000/20000 loss 0.1427 (17.9min)
+  [formbar_matched s2] 12000/20000 loss 0.1644 (21.5min)
+  [formbar_matched s2] 14000/20000 loss 0.1114 (25.1min)
+  [formbar_matched s2] 16000/20000 loss 0.1031 (28.6min)
+  [formbar_matched s2] 18000/20000 loss 0.1064 (32.1min)
+  [formbar_matched s2] 20000/20000 loss 0.0930 (35.7min)
+   mcc 0.259 h_posy -0.364 z_posy +0.015 kurt_pos +2.27 per_axis {'scale': 0.474, 'pos_x': 0.027, 'pos_y': 0.023, 'hue': 0.42, 'bg': 0.364}
+V17 MATCHED-NACHTRAG DONE

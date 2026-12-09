@@ -1,0 +1,7 @@
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:310.)
+  attn_output = scaled_dot_product_attention(
+<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\functional.py:6487: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at C:\b\pytorch\aten\src\ATen\native\transformers\hip\sdp_utils.cpp:361.)
+  attn_output = scaled_dot_product_attention(
+<PROJECT_ROOT>\experiments_lauf22\v22.py:50: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\b\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  parts["pin"] = float(pin)

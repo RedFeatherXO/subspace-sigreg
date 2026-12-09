@@ -1,0 +1,7 @@
+device=cuda steps=30 jitter=0.05 lam=0.05
+== no_delta seed 0 -> experiments_lauf4/results_v4_smoke\no_delta_s0
+   done: {'shapes_full_r2_pos_x': -0.012, 'shapes_full_r2_pos_y': -0.051, 'shapes_full_mlp_r2_pos_x': -0.05, 'shapes_full_mlp_r2_pos_y': -0.078, 'h_mlp_r2_pos_x': -0.061, 'h_mlp_r2_pos_y': -0.1, 'shapes_sub_r2_pos_x': 0.003, 'shapes_sub_r2_pos_y': -0.031, 'shapes_sub_mlp_r2_pos_x': -0.009, 'shapes_sub_mlp_r2_pos_y': -0.074, 'shapes_sub_dep_others': 0.797}
+== delta_baseline seed 0 -> experiments_lauf4/results_v4_smoke\delta_baseline_s0
+   done: {'shapes_full_r2_pos_x': -0.03, 'shapes_full_r2_pos_y': -0.069, 'shapes_full_mlp_r2_pos_x': -0.175, 'shapes_full_mlp_r2_pos_y': -0.16, 'h_mlp_r2_pos_x': -0.078, 'h_mlp_r2_pos_y': -0.102, 'shapes_sub_r2_pos_x': 0.002, 'shapes_sub_r2_pos_y': -0.017, 'shapes_sub_mlp_r2_pos_x': -0.053, 'shapes_sub_mlp_r2_pos_y': -0.052, 'shapes_sub_dep_others': 0.457}
+== delta_uniform seed 0 -> experiments_lauf4/results_v4_smoke\delta_uniform_s0
+   done: {'shapes_full_r2_pos_x': -0.01, 'shapes_full_r2_pos_y': -0.038, 'shapes_full_mlp_r2_pos_x': -0.173, 'shapes_full_mlp_r2_pos_y': -0.268, 'h_mlp_r2_pos_x': -0.061, 'h_mlp_r2_pos_y': -0.091, 'shapes_sub_r2_pos_x': -0.002, 'shapes_sub_r2_pos_y': -0.02, 'shapes_sub_mlp_r2_pos_x': -0.002, 'shapes_sub_mlp_r2_pos_y': -0.061, 'shapes_sub_dep_others': 0.902}

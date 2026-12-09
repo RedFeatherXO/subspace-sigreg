@@ -1,0 +1,4 @@
+baseline_s0 ckpt {'sub_mcc': None, 'h_mlp_posy': 0.869, 'h_mlp_posx': -0.48}
+baseline_s1 ckpt {'sub_mcc': None, 'h_mlp_posy': 0.907, 'h_mlp_posx': -0.491}
+split_uniform_s0 ckpt {'sub_mcc': 0.229, 'h_mlp_posy': 0.191, 'h_mlp_posx': -0.303}
+split_uniform_s1 ckpt {'sub_mcc': 0.267, 'h_mlp_posy': -0.174, 'h_mlp_posx': -0.33}

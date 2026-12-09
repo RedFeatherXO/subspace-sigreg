@@ -1,0 +1,7 @@
+results_v18b/ (erster lauf18b-Durchlauf) ist UNGUELTIG: v18b.py bestimmte die Welt mit
+world = cond[0]; bei den Bedingungen delta_matched/delta_uniform ist das "d", also lief
+alles in Welt A (uniform factors) statt Welt B. Sichtbar an phys_kurtosis = -1.2 in allen
+10 Runs (Manipulations-Check Welt B nicht bestanden). Ordner bleibt unverändert zur Doku.
+Gültige Welt-B-Ausführung: results_v18b_weltB/ (world = "B" hart gesetzt, 10/10 Runs,
+phys_kurtosis scale/bg = 1.30/1.26 >= 1.0). Siehe C-007 in CLOUD_BEFEHLE.md und
+ERGEBNIS_LAUF18B.md. (CC3, 2026-12-06 04:02)

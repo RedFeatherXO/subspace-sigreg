@@ -1,0 +1,22 @@
+{
+  "phase": "done",
+  "run_index": 3,
+  "total_runs": 3,
+  "errors": [],
+  "device": "AMD Radeon RX 9060 XT",
+  "preset": "v24",
+  "steps": 5600,
+  "heartbeat": "2026-12-07T07:51:48",
+  "run": "baseline_s2",
+  "step": 5600,
+  "sec_per_step": 0.2885755157470703,
+  "losses": {
+    "loss": 0.08341030776500702,
+    "pred": 0.03361543267965317,
+    "iso": 1.0295129120349884,
+    "fac": 0.0,
+    "indep": 0.0
+  },
+  "eta_run_min": 0.0,
+  "eta_all_min": 0.0
+}

@@ -1,0 +1,61 @@
+== formbar_uniform seed 1
+  [formbar_uniform s1] 2000/20000 loss 0.1564 (3.9min)
+  [formbar_uniform s1] 4000/20000 loss 0.1598 (7.6min)
+  [formbar_uniform s1] 6000/20000 loss 0.1670 (11.2min)
+  [formbar_uniform s1] 8000/20000 loss 0.1589 (15.0min)
+  [formbar_uniform s1] 10000/20000 loss 0.1342 (18.6min)
+  [formbar_uniform s1] 12000/20000 loss 0.1359 (22.2min)
+  [formbar_uniform s1] 14000/20000 loss 0.1277 (25.6min)
+  [formbar_uniform s1] 16000/20000 loss 0.1130 (29.0min)
+  [formbar_uniform s1] 18000/20000 loss 0.1189 (32.6min)
+  [formbar_uniform s1] 20000/20000 loss 0.1268 (36.2min)
+   mcc 0.237 h_posy -0.329 z_posy +0.016 kurt_pos -1.16 per_axis {'scale': 0.421, 'pos_x': 0.048, 'pos_y': 0.025, 'hue': 0.359, 'bg': 0.383}
+== formbar_uniform seed 2
+  [formbar_uniform s2] 2000/20000 loss 0.1891 (3.9min)
+  [formbar_uniform s2] 4000/20000 loss 0.1558 (7.8min)
+  [formbar_uniform s2] 6000/20000 loss 0.1302 (11.3min)
+  [formbar_uniform s2] 8000/20000 loss 0.1414 (14.8min)
+  [formbar_uniform s2] 10000/20000 loss 0.1314 (18.5min)
+  [formbar_uniform s2] 12000/20000 loss 0.1609 (22.2min)
+  [formbar_uniform s2] 14000/20000 loss 0.1250 (25.6min)
+  [formbar_uniform s2] 16000/20000 loss 0.1068 (29.2min)
+  [formbar_uniform s2] 18000/20000 loss 0.0963 (33.2min)
+  [formbar_uniform s2] 20000/20000 loss 0.1167 (36.8min)
+   mcc 0.330 h_posy -0.309 z_posy +0.018 kurt_pos -1.21 per_axis {'scale': 0.46, 'pos_x': 0.025, 'pos_y': 0.027, 'hue': 0.75, 'bg': 0.404}
+== formbar_only seed 0
+  [formbar_only s0] 2000/20000 loss 0.1188 (3.4min)
+  [formbar_only s0] 4000/20000 loss 0.1022 (6.8min)
+  [formbar_only s0] 6000/20000 loss 0.0867 (10.1min)
+  [formbar_only s0] 8000/20000 loss 0.0872 (13.4min)
+  [formbar_only s0] 10000/20000 loss 0.0810 (16.8min)
+  [formbar_only s0] 12000/20000 loss 0.0766 (20.4min)
+  [formbar_only s0] 14000/20000 loss 0.0758 (23.7min)
+  [formbar_only s0] 16000/20000 loss 0.0674 (27.0min)
+  [formbar_only s0] 18000/20000 loss 0.0620 (30.5min)
+  [formbar_only s0] 20000/20000 loss 0.0655 (34.0min)
+   mcc 0.130 h_posy -0.225 z_posy +0.014 kurt_pos +80.60 per_axis {'scale': 0.095, 'pos_x': 0.025, 'pos_y': 0.026, 'hue': 0.223, 'bg': 0.289}
+== formbar_only seed 1
+  [formbar_only s1] 2000/20000 loss 0.1308 (3.6min)
+  [formbar_only s1] 4000/20000 loss 0.1225 (7.1min)
+  [formbar_only s1] 6000/20000 loss 0.0912 (10.6min)
+  [formbar_only s1] 8000/20000 loss 0.0883 (14.1min)
+  [formbar_only s1] 10000/20000 loss 0.0761 (17.7min)
+  [formbar_only s1] 12000/20000 loss 0.0756 (21.3min)
+  [formbar_only s1] 14000/20000 loss 0.0715 (24.9min)
+  [formbar_only s1] 16000/20000 loss 0.0768 (28.5min)
+  [formbar_only s1] 18000/20000 loss 0.0693 (32.1min)
+  [formbar_only s1] 20000/20000 loss 0.0669 (35.5min)
+   mcc 0.131 h_posy -0.150 z_posy +0.016 kurt_pos +76.96 per_axis {'scale': 0.121, 'pos_x': 0.036, 'pos_y': 0.028, 'hue': 0.216, 'bg': 0.271}
+== formbar_only seed 2
+  [formbar_only s2] 2000/20000 loss 0.1326 (3.7min)
+  [formbar_only s2] 4000/20000 loss 0.1070 (7.3min)
+  [formbar_only s2] 6000/20000 loss 0.0822 (10.9min)
+  [formbar_only s2] 8000/20000 loss 0.0863 (14.5min)
+  [formbar_only s2] 10000/20000 loss 0.0845 (18.2min)
+  [formbar_only s2] 12000/20000 loss 0.0874 (21.6min)
+  [formbar_only s2] 14000/20000 loss 0.0767 (25.2min)
+  [formbar_only s2] 16000/20000 loss 0.0704 (28.6min)
+  [formbar_only s2] 18000/20000 loss 0.0633 (32.0min)
+  [formbar_only s2] 20000/20000 loss 0.0690 (35.9min)
+   mcc 0.119 h_posy -0.243 z_posy +0.017 kurt_pos +80.93 per_axis {'scale': 0.042, 'pos_x': 0.035, 'pos_y': 0.029, 'hue': 0.214, 'bg': 0.289}
+V17 REST DONE

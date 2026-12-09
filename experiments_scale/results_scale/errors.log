@@ -1,0 +1,168 @@
+--- baseline_s0 2026-12-04T20:14:28.026791
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>\jepa_subspace\run_all.py", line 187, in main
+    train_run(cfg, cond, seed, os.path.join(args.out, run), cifar, device,
+  File "<PROJECT_ROOT>\jepa_subspace\train.py", line 144, in train_run
+    res = evaluate(model, cfg, cifar, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 206, in evaluate
+    res.update(_cifar_metrics(model, cfg, cifar))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 241, in _cifar_metrics
+    htr, ztr = embed(model, lambda a, b: cifar_to_float(cifar["x_train"][a:b]), n_tr)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 15, in embed
+    h, z = model(normalize(x))
+           ^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 42, in forward
+    h = self.backbone(x)
+        ^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 21, in forward
+    t = self.patch_embed(x).flatten(2).transpose(1, 2) + self.pos
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+RuntimeError: The size of tensor a (4) must match the size of tensor b (36) at non-singleton dimension 1
+
+--- split_uniform_s0 2026-12-04T20:24:54.819225
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>\jepa_subspace\run_all.py", line 187, in main
+    train_run(cfg, cond, seed, os.path.join(args.out, run), cifar, device,
+  File "<PROJECT_ROOT>\jepa_subspace\train.py", line 144, in train_run
+    res = evaluate(model, cfg, cifar, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 206, in evaluate
+    res.update(_cifar_metrics(model, cfg, cifar))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 241, in _cifar_metrics
+    htr, ztr = embed(model, lambda a, b: cifar_to_float(cifar["x_train"][a:b]), n_tr)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 15, in embed
+    h, z = model(normalize(x))
+           ^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 42, in forward
+    h = self.backbone(x)
+        ^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 21, in forward
+    t = self.patch_embed(x).flatten(2).transpose(1, 2) + self.pos
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+RuntimeError: The size of tensor a (4) must match the size of tensor b (36) at non-singleton dimension 1
+
+--- baseline_s1 2026-12-04T20:34:46.793554
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>\jepa_subspace\run_all.py", line 187, in main
+    train_run(cfg, cond, seed, os.path.join(args.out, run), cifar, device,
+  File "<PROJECT_ROOT>\jepa_subspace\train.py", line 144, in train_run
+    res = evaluate(model, cfg, cifar, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 206, in evaluate
+    res.update(_cifar_metrics(model, cfg, cifar))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 241, in _cifar_metrics
+    htr, ztr = embed(model, lambda a, b: cifar_to_float(cifar["x_train"][a:b]), n_tr)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 15, in embed
+    h, z = model(normalize(x))
+           ^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 42, in forward
+    h = self.backbone(x)
+        ^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 21, in forward
+    t = self.patch_embed(x).flatten(2).transpose(1, 2) + self.pos
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+RuntimeError: The size of tensor a (4) must match the size of tensor b (36) at non-singleton dimension 1
+
+--- split_uniform_s1 2026-12-04T20:45:02.874449
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>\jepa_subspace\run_all.py", line 187, in main
+    train_run(cfg, cond, seed, os.path.join(args.out, run), cifar, device,
+  File "<PROJECT_ROOT>\jepa_subspace\train.py", line 144, in train_run
+    res = evaluate(model, cfg, cifar, device)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 206, in evaluate
+    res.update(_cifar_metrics(model, cfg, cifar))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 241, in _cifar_metrics
+    htr, ztr = embed(model, lambda a, b: cifar_to_float(cifar["x_train"][a:b]), n_tr)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\evaluate.py", line 15, in embed
+    h, z = model(normalize(x))
+           ^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 42, in forward
+    h = self.backbone(x)
+        ^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\jepa_subspace\model.py", line 21, in forward
+    t = self.patch_embed(x).flatten(2).transpose(1, 2) + self.pos
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+RuntimeError: The size of tensor a (4) must match the size of tensor b (36) at non-singleton dimension 1
+

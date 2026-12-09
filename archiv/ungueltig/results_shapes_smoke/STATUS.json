@@ -1,0 +1,22 @@
+{
+  "phase": "done",
+  "run_index": 3,
+  "total_runs": 3,
+  "errors": [],
+  "device": "AMD Radeon RX 9060 XT",
+  "preset": "smoke",
+  "steps": 20,
+  "heartbeat": "2026-12-03T13:08:29",
+  "run": "split_uniform_s0",
+  "step": 20,
+  "sec_per_step": 0.030120134353637695,
+  "losses": {
+    "loss": 0.22147376835346222,
+    "pred": 0.008470958098769188,
+    "iso": 3.1953381299972534,
+    "fac": 0.8447892069816589,
+    "indep": 0.22839932143688202
+  },
+  "eta_run_min": 0.0,
+  "eta_all_min": 0.0
+}

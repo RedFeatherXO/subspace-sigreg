@@ -1,0 +1,14 @@
+# local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.claude/
+# datasets (CIFAR-10 is downloaded to data/ on first run)
+data/
+# model checkpoints and large arrays
+*.pt
+*.pth
+*.ckpt
+*.npz
+# internal mirror of the project used by the AI agents (duplicate content)
+remote_status/

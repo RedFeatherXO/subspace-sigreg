@@ -1,0 +1,11 @@
+C1 delta_matched_posfree_s0 {'h_lin_posy': 0.119, 'h_mlp_posy': -0.101, 'z_lin_posy': 0.02}
+C1 delta_matched_posfree_s1 {'h_lin_posy': 0.166, 'h_mlp_posy': -0.033, 'z_lin_posy': 0.023}
+C1 delta_matched_s0 {'h_lin_posy': 0.136, 'h_mlp_posy': -0.108, 'z_lin_posy': 0.017}
+C1 delta_matched_s1 {'h_lin_posy': 0.238, 'h_mlp_posy': -0.07, 'z_lin_posy': 0.017}
+C1 wired_s0 {'h_lin_posy': 0.137, 'h_mlp_posy': -0.087, 'z_lin_posy': 0.013}
+C1 wired_s1 {'h_lin_posy': 0.208, 'h_mlp_posy': -0.066, 'z_lin_posy': 0.016}
+C2 baseline_s0 {'argmax_hit': 0.0}
+C2 baseline_s1 {'argmax_hit': 0.0}
+C2 split_uniform_s0 {'argmax_hit': 0.0}
+C2 split_uniform_s1 {'argmax_hit': 0.0}
+done

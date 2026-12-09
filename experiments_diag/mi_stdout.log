@@ -1,0 +1,6 @@
+[WARNING] Unexpected error running offload-arch: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert
+mlp   noise=0.02  I(s;x) = 6.39 bits total, 1.278 bits/latent
+mlp   noise=0.10  I(s;x) = 8.88 bits total, 1.777 bits/latent
+mlp   noise=0.30  I(s;x) = 6.19 bits total, 1.238 bits/latent
+pixel noise=0.02  I(s;x) = 4.03 bits total, 0.807 bits/latent
+pixel noise=0.10  I(s;x) = 3.43 bits total, 0.685 bits/latent

@@ -1,0 +1,13 @@
+{
+  "phase": "done",
+  "run_index": 4,
+  "total_runs": 4,
+  "errors": [],
+  "device": "AMD Radeon RX 9060 XT",
+  "preset": "scale",
+  "steps": 4000,
+  "heartbeat": "2026-12-04T20:58:08",
+  "run": "split_uniform_s1",
+  "step": 0,
+  "sec_per_step": null
+}

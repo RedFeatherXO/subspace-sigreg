@@ -1,0 +1,23 @@
+{
+  "s0\\ckpt.pt": {
+    "ols_raw": 0.109,
+    "ols_pca5_trainfit": 0.001,
+    "mlp_es": -0.003,
+    "null_shuffle": 0.011,
+    "null_untrained": 0.011
+  },
+  "s1\\ckpt.pt": {
+    "ols_raw": 0.128,
+    "ols_pca5_trainfit": 0.001,
+    "mlp_es": -0.006,
+    "null_shuffle": 0.017,
+    "null_untrained": 0.011
+  },
+  "s2\\ckpt.pt": {
+    "ols_raw": 0.253,
+    "ols_pca5_trainfit": 0.001,
+    "mlp_es": -0.002,
+    "null_shuffle": 0.019,
+    "null_untrained": 0.011
+  }
+}

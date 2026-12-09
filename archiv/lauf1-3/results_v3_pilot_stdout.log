@@ -1,0 +1,3 @@
+[WARNING] Unexpected error running offload-arch: [WinError 4551] Eine Anwendungssteuerungsrichtlinie hat diese Datei blockiert
+device: cuda (AMD Radeon RX 9060 XT)
+done

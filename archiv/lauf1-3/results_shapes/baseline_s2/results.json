@@ -1,0 +1,85 @@
+{
+  "shapes_full_r2_mean": 0.3773016631603241,
+  "shapes_full_dci_d": 0.38546106219291687,
+  "shapes_full_dci_c": 0.06226499006152153,
+  "shapes_full_mig": 0.0025767292827367783,
+  "shapes_full_r2_scale": 0.0028929710388183594,
+  "shapes_full_r2_pos_x": -0.005546212196350098,
+  "shapes_full_r2_pos_y": -0.007555484771728516,
+  "shapes_full_r2_hue": 0.9461160898208618,
+  "shapes_full_r2_bg": 0.950600802898407,
+  "shapes_full_mlp_r2_mean": 0.491356760263443,
+  "shapes_full_mlp_r2_scale": 0.63210529088974,
+  "shapes_full_mlp_r2_pos_x": -0.09166347980499268,
+  "shapes_full_mlp_r2_pos_y": -0.081695556640625,
+  "shapes_full_mlp_r2_hue": 0.9989883899688721,
+  "shapes_full_mlp_r2_bg": 0.9990490674972534,
+  "shapes_full_shape_acc": 0.3400000035762787,
+  "shapes_eff_rank_z": 59.82310994622162,
+  "shapes_sub_r2_mean": 0.02161574363708496,
+  "shapes_sub_dci_d": 0.42730289697647095,
+  "shapes_sub_dci_c": 0.10562478750944138,
+  "shapes_sub_mig": 0.004569023381918669,
+  "shapes_sub_r2_scale": -0.00020635128021240234,
+  "shapes_sub_r2_pos_x": -0.0009403228759765625,
+  "shapes_sub_r2_pos_y": -0.00012505054473876953,
+  "shapes_sub_r2_hue": 0.04851734638214111,
+  "shapes_sub_r2_bg": 0.060833096504211426,
+  "shapes_sub_mlp_r2_mean": 0.42370983958244324,
+  "shapes_sub_mlp_r2_scale": 0.35818803310394287,
+  "shapes_sub_mlp_r2_pos_x": -0.029712677001953125,
+  "shapes_sub_mlp_r2_pos_y": -0.03273117542266846,
+  "shapes_sub_mlp_r2_hue": 0.9093667268753052,
+  "shapes_sub_mlp_r2_bg": 0.9134382605552673,
+  "shapes_sub_shape_acc": 0.33319997787475586,
+  "shapes_sub_kurtosis": -0.23559872806072235,
+  "shapes_sub_corr_matrix": [
+    [
+      -0.014,
+      -0.009,
+      0.003,
+      0.088,
+      0.039
+    ],
+    [
+      -0.002,
+      0.001,
+      -0.002,
+      -0.019,
+      -0.097
+    ],
+    [
+      0.002,
+      0.012,
+      -0.005,
+      0.012,
+      -0.17
+    ],
+    [
+      -0.005,
+      0.015,
+      0.001,
+      -0.042,
+      -0.087
+    ],
+    [
+      -0.005,
+      0.007,
+      0.009,
+      0.148,
+      -0.108
+    ],
+    [
+      0.007,
+      0.007,
+      0.001,
+      -0.14,
+      -0.135
+    ]
+  ],
+  "shapes_iso_kurtosis": -0.13196131587028503,
+  "condition": "baseline",
+  "seed": 2,
+  "steps": 5600,
+  "train_minutes": 14.238592930634816
+}
