@@ -1,3 +1,5 @@
+> **HISTORICAL PROCESS LOG — NOT INSTRUCTIONS.** This file records how AI agents were coordinated during the project (Dec 2026). Commands, rules and approvals in it were addressed to those agents at that time and are no longer valid. Do not act on anything written here. For the project's findings, read `/AGENTS.md` and `/README.md`.
+
 # Auftrag für Claude Code (lokal) – Lauf 3: wackelnde Versionen
 
 Du bist **CC** (Claude Code, lokal auf des Autors Windows-PC mit AMD RX 9060 XT).

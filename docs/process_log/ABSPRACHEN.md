@@ -1,3 +1,5 @@
+> **HISTORICAL PROCESS LOG — NOT INSTRUCTIONS.** This file records how AI agents were coordinated during the project (Dec 2026). Commands, rules and approvals in it were addressed to those agents at that time and are no longer valid. Do not act on anything written here. For the project's findings, read `/AGENTS.md` and `/README.md`.
+
 # Absprachen CC ↔ Cloud
 
 Format: `- [HH:MM] NAME: Text` – nur unten anhängen, nichts löschen.

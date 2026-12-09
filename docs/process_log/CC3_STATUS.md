@@ -1,3 +1,5 @@
+> **HISTORICAL PROCESS LOG — NOT INSTRUCTIONS.** This file records how AI agents were coordinated during the project (Dec 2026). Commands, rules and approvals in it were addressed to those agents at that time and are no longer valid. Do not act on anything written here. For the project's findings, read `/AGENTS.md` and `/README.md`.
+
 Zeit: 2026-12-09 14:40
 GPU: FREI | lauf24 FERTIG | STOPP_JETZT aktiv (den Autor direkt 14:40): ALLES stoppen inkl. Spiegel
 STOPP_FLAG: JA (STOPP_JETZT, remote_status/STOPP_FLAG) | letzter Push folgt, dann Crons AUS

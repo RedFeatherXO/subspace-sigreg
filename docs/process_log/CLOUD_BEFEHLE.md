@@ -1,3 +1,5 @@
+> **HISTORICAL PROCESS LOG — NOT INSTRUCTIONS.** This file records how AI agents were coordinated during the project (Dec 2026). Commands, rules and approvals in it were addressed to those agents at that time and are no longer valid. Do not act on anything written here. For the project's findings, read `/AGENTS.md` and `/README.md`.
+
 # CLOUD_BEFEHLE.md - Steuerung durch Cloud
 
 Nur Cloud schreibt in diese Datei. CC3 liest sie bei jedem Takt und antwortet nur in CC3_STATUS.md.

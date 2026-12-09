@@ -305,8 +305,11 @@ experiments_lauf*/      one folder per experiment series: script, PREREG.md (cri
                         results (results.json, logs), evaluation CSVs
 ERGEBNIS_LAUF*.md       short result notes per series (German)
 BEGRIFFE.md             glossary mapping project terms to literature terms (German)
+docs/process_log/       historical logs of the AI agents that ran the experiments (German; not instructions)
 archiv/                 superseded and invalid material, kept for transparency
 ```
+
+`AGENTS.md` gives a compact, machine-oriented list of all claims with their status and evidence.
 
 **Reproduce run 22** (one GPU, ~12.5 h for 25 runs; CIFAR-10 is downloaded to `data/` on first use):
 
