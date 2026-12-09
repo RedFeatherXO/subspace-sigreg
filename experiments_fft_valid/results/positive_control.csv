@@ -1,0 +1,4 @@
+,id_diag_hits,id_offdiag_hits,id_2f3f_hits,id_IM_hits,mix_corr_amp_absw,mix_tagged_frac,mix_2f3f_hits,mix_IM_hits,mix_min_absw_detected,mix_max_absw_missed,abs_own_f,abs_own_2f,abs_own_3f,abs_other_factor_hits,abs_IM_hits,sq_own_f,sq_own_2f,sq_own_3f,sq_other_hits,prod_own_IM_hits_of_20,prod_other_IM_hits,prod_target_hits,noise_unit_any_hits
+0.5,5.0,0.0,0.0,0.0,0.9998637921249417,0.8875,0.0,0.0,0.10901408782154753,0.09826996785221727,0.0,5.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0,20.0,0.0,0.0,0.0
+2.0,5.0,0.0,0.0,0.0,0.997454583934646,0.61875,0.0,0.0,0.256485627221562,0.4251487353319089,0.0,3.0,0.0,0.0,0.0,0.0,5.0,0.0,0.0,2.0,0.0,0.0,0.0
+5.0,2.0,0.0,0.0,0.0,0.9843494791266233,0.19375,0.0,0.0,0.7522438271795928,1.2246469675357323,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

@@ -28,8 +28,10 @@ and exact permutation tests over seeds. The findings are:
    4,000 extra labels helps a few-shot reader, but that is the value of the extra labels, not of order.
 5. A side result: a flip augmentation on the natural-image stream erases the corresponding position factor of the
    *synthetic* images in the shared encoder.
-6. A frequency-tagging analysis (each factor oscillates at its own frequency, read out by FFT per dimension) was
-   inconclusive: the chosen frequencies leak into each other and produce intermodulation on target bins.
+6. A first frequency-tagging analysis (each factor oscillates at its own frequency, read out by FFT per unit) was
+   flawed. A post-hoc re-run with a validated design works on artificial units with known answers. On our four small
+   encoders it shows reduced left–right sensitivity and hue × background intermodulation; these observations are
+   limited to these models.
 
 **Keywords:** JEPA; LeJEPA; SIGReg; disentanglement; latent priors; subspaces; independent component analysis;
 negative result
@@ -242,6 +244,66 @@ neuroscience [17], and SSVEP-style flicker has been applied to artificial neural
 *generative factors* at once as a disentanglement probe may not have been published, but our implementation is not a
 valid test of it.
 
+### 3.4b Frequency tagging, re-run with a validated design (post hoc)
+
+After the flawed attempt, an independent agent re-implemented the method with a collision-free frequency plan (all
+target bins and harmonics ≥ 3 bins from each other and from every intermodulation product up to order 3; rectangular
+window), a shuffled-order null of the same unit with FDR control, single-factor control sweeps, and a positive control
+on artificial units with known answers. Code and tables: `experiments_fft_valid/`.
+
+**Scope.** Models: four ViT-Tiny LeJEPA encoders from run 22 (baseline and uniform subspace, 2 seeds each; trained
+5,600 steps on CIFAR-10 + our shapes), one untrained encoder of the same architecture, and raw pixels. Factor sets:
+(1) shape geometry (scale, position, rotation, aspect ratio; fixed colours; rotation and aspect ratio did not vary in
+training), (2) photo operations on CIFAR-10 images (brightness, contrast, blur, rotation, zoom), (3) the original
+shapes factors with balanced ranges. All statements below refer only to these models and stimuli. No other
+architecture, training recipe or dataset was tested.
+
+![Figure 3](docs/figures/fft_explained.png)
+
+**Figure 3:** How the method reads out a single unit. Each factor oscillates at its own frequency; solid lines mark
+each factor's frequency f, dotted lines 2f. **(a)** An artificial unit computed as scale + |pos_x − centre| plus noise:
+peaks appear at scale f and pos_x 2f, as expected. **(b)** One unit of h from a trained encoder (baseline, seed 0),
+selected for the strongest pos_x 2f response; it is an illustration, not a typical unit. **(c)** The same unit with
+the image order shuffled: no peaks.
+
+![Figure 4](docs/figures/fig3_fft_valid.png)
+
+**Figure 4:** Share of units of h with a confirmed response at f, 2f and 3f, for raw pixels, the untrained encoder and
+the four trained encoders (mean), for the three factor sets.
+
+**Method checks.**
+- Artificial units: one-unit-per-factor codes, random mixing weights (r = 0.9999), the 2f peak of |x|, the 2f peak of
+  x² and all 20 x·y intermodulation peaks were recovered, with zero false positives. At the highest noise level,
+  x·y was found in 2 of 20 cases.
+- Shuffled data of a trained encoder: 0 confirmed responses.
+- A phase-consistency criterion was added during the analysis (a response counts only if its phase follows the
+  factor's phase across the 8 sequences). It removed several peaks that were intermodulation products, e.g. a
+  "pos_x at 3f" peak equal to −4·hue + background.
+
+**Observations** (share of units of h, trained = mean of four encoders):
+- Shape geometry set: trained encoders show pos_x at f in 0 % and at 2f in 25 % of units, rotation at f in 1 % and at
+  2f in 70 %; pos_y at f in 85 %, scale at f in 99 %. The untrained encoder shows scale at f in 98 % and no confirmed
+  position or rotation response.
+- A separate measurement on CIFAR-10 test images: a horizontal flip changes h by 0.12–0.34 times as much as a vertical
+  flip in the trained encoders, and by 1.3–1.4 times as much in the untrained encoder.
+- Original shapes set: an intermodulation peak between hue and background appears in 86 % of trained units, 4 % of
+  untrained units and 0 % of pixel units; scale × background in 47 % of trained units and 0 % of the references.
+- Photo-operation set: almost every unit of every model, including the untrained one and pixels, responds to every
+  factor; this set does not separate the models.
+
+A 2f-only response to a factor is what a unit that depends on the distance from the centre (not the side) would
+produce; Figure 3a shows this for an artificial unit. Whether the same mechanism underlies Figure 3b is not tested.
+The cause of the reduced left–right sensitivity is not known: run 24 rules out the CIFAR flip augmentation.
+
+**Limits.**
+- Weak factors are masked by higher-order products of strong ones: simultaneous and single-factor maps agree for
+  strong factors (r = 0.85–0.95) but not for weak ones (r = 0.09–0.50).
+- Single-factor sweeps used one sequence only.
+- The specificity score is not a disentanglement measure (an untrained encoder that responds to one factor scores
+  1.0).
+- With the original, unbalanced ranges, conclusions of the first attempt did not reproduce.
+- One post-hoc run, not independently reviewed.
+
 ### 3.5 Augmentations erase position across data types (run 24)
 
 In none of the models measured here did h encode the *sign* of the horizontal shape position (R² ≈ 0.00). Training with *vertical* instead of
@@ -301,6 +363,7 @@ negative result consistent with [6].
 ```
 jepa_subspace/          core code: model (ViT + projector), data (CIFAR + shapes), losses (SIGReg, axis priors),
                         training loop, evaluation
+experiments_fft_valid/  valid frequency-tagging re-run (code, tables, figures)
 experiments_lauf*/      one folder per experiment series: script, PREREG.md (criteria written before the run),
                         results (results.json, logs), evaluation CSVs
 ERGEBNIS_LAUF*.md       short result notes per series (German)

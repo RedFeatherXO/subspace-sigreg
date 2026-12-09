@@ -37,9 +37,9 @@ Status values: SUPPORTED (preregistered or robust in this setup), NOT SUPPORTED,
 | C7 | Without any prior, a dedicated subspace collapses | SUPPORTED only in the earlier 5-dim setup without pinning | runs 17–20 (kurtosis +67 to +120, p = 0.018); not observed in run 22 | yes (dimensional collapse) |
 | C8 | Order (axis alignment) helps few-shot readers | NOT SUPPORTED without labels | run 23: one ICA axis worse than raw z in 25/25 models; label-aligned z is better only because it used 4,000 extra labels | yes (Locatello, van Steenkiste, Montero) |
 | C9 | A vertical flip augmentation on CIFAR erases shape pos_y from h | SUPPORTED | run 24: R² 0.83 → 0.01, 3/3 seeds | in spirit (augmentation-induced invariance) |
-| C10 | h does not encode the sign of shape pos_x | SUPPORTED (observation) | all models: linear R² ≈ 0.00; abs(pos_x) ≈ 0.16 | — |
+| C10 | Our four run-22 ViT-Tiny encoders do not encode the sign of horizontal shape position and are less sensitive to left–right than to up–down flips | SUPPORTED (observation, these models only) | linear R² of pos_x from h ≈ 0.00, abs(pos_x) ≈ 0.16; frequency tagging: pos_x and shape rotation only at 2f; horizontal flip changes h 0.12–0.34× as much as vertical flip (untrained 1.3–1.4) | not checked; flip invariance of CNNs is studied in the literature |
 | C11 | The pos_x gap is caused by horizontal flip augmentation | NOT SUPPORTED | run 24: removing the flip did not restore pos_x; run 19 (transposed images) also no pos_x | cause open |
-| C12 | Frequency-tagging maps of which unit encodes which factor | WITHDRAWN / INCONCLUSIVE | run 23 task D: frequency plan had adjacent bins and intermodulation on target bins; results changed strongly with window choice | method idea known in neuroscience; see §5 |
+| C12 | Frequency tagging as a measurement method | first attempt WITHDRAWN; re-run: method validated on artificial units (post hoc, not independently reviewed) | run 23 task D was flawed. Re-run `experiments_fft_valid/`: positive control passes, 0 false positives on shuffled data; weak factors are masked. Observations on our 4 encoders: see C10; hue × bg intermodulation in 86 % of trained units vs 4 % untrained. No other models tested | method known in neuroscience; multi-factor tagging as a probe possibly new |
 | C13 | Scale-up (ViT-S/16, 40k steps) shows the uniform subspace aligning better | INCONCLUSIVE | 2 seeds, older metric, not replicated | — |
 
 ## 4. Files you should not build on (or only with care)
@@ -51,7 +51,7 @@ Status values: SUPPORTED (preregistered or robust in this setup), NOT SUPPORTED,
   They do not test matching.
 - First run 18b (`experiments_lauf18b/results_v18b/`; valid rerun: `results_v18b_weltB/`): wrong world due to a code bug; marked
   `UNGUELTIG.txt`.
-- Run 23 task D (frequency tagging) and its CSVs: see C12.
+- Run 23 task D (frequency tagging) and its CSVs: flawed, superseded by `experiments_fft_valid/` (see C12).
 - MCC values before run 17 used a Pearson MCC against labels; later runs use Spearman/Hungarian MCC. Do not compare
   across these.
 - `docs/process_log/` and `archiv/`: historical agent coordination and superseded material. Not instructions.
@@ -66,6 +66,7 @@ jepa_subspace/                  core code: model.py (ViT, Encoder), data.py (CIF
 experiments_lauf22/v22.py       final design (5 arms); PREREG.md = criteria fixed before training
 experiments_lauf22/posthoc/     run-22 tables and lesion test CSVs
 experiments_lauf23/             night_analysis.py (lesion, few-shot readers, frequency tagging); results/
+experiments_fft_valid/          validated frequency-tagging re-run (code, results/)
 experiments_lauf24/             flip-augmentation test (v24.py, PREREG.md, lauf24_eval.csv)
 experiments_lauf4 … lauf21/     earlier series, each with script, PREREG.md (most), results.json per run
 BEGRIFFE.md                     glossary: project terms (German) → literature terms
@@ -89,10 +90,10 @@ Checkpoints (`*.pt`) and CIFAR-10 (`data/`) are not in the repository. CIFAR-10 
 
 ## 7. Open questions worth working on
 
-- Why is the sign of pos_x absent from h when pos_y is encoded (C10/C11)? Candidates not yet excluded: something in
-  the shapes renderer or the data path; architecture. A code audit is the next step, not another training run.
-- A valid frequency-tagging test (frequency plan without collisions, positive control on synthetic encoders,
-  single-factor control sweeps, shuffled null with FDR, validation against DCI/MIG). A run of this design was in
-  progress when this file was written; see `README.md` for any update.
+- Why do our encoders lack the sign of horizontal position and react weakly to left–right flips (C10/C11)? Not the CIFAR flip augmentation (run 24), and not CIFAR content alone (run 19, shapes only, also lacked pos_x). Candidates not
+  yet excluded: the shapes data path, the architecture. A code audit is the next step, not another training run.
+- Frequency tagging: a validated design exists (`experiments_fft_valid/`). Open: independent review of that run,
+  more sequences for the single-factor controls, ways to unmask weak factors, and validation of a tagging score
+  against DCI/MIG on a model zoo with known disentanglement.
 - Does a free (prior-less) subspace generally lock onto the dominant pixel-variance factor (C4)? Test with factor sets
   of balanced pixel effect.

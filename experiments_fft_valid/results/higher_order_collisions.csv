@@ -1,0 +1,55 @@
+set,factor,harmonic,bin,order,n_products,examples
+geo,scale,2f,34,4,4,-1*pos_x+2*pos_y+-1*aspect ; -1*pos_y+-1*rotation+2*aspect ; 1*pos_y+1*rotation+-2*aspect
+geo,scale,3f,51,4,2,-1*scale+1*pos_x+1*rotation+-1*aspect ; 1*scale+-1*pos_x+-1*rotation+1*aspect
+geo,pos_y,2f,272,4,2,-2*scale+-1*pos_x+-1*aspect ; 2*scale+1*pos_x+1*aspect
+geo,aspect,2f,334,4,2,-2*scale+-1*pos_y+-1*rotation ; 2*scale+1*pos_y+1*rotation
+geo,scale,f,17,5,4,-1*scale+-1*pos_x+2*pos_y+-1*aspect ; -1*scale+-1*pos_y+-1*rotation+2*aspect ; 1*scale+1*pos_y+1*rotation+-2*aspect
+geo,scale,2f,34,5,4,-2*scale+1*pos_x+1*rotation+-1*aspect ; -2*pos_x+2*pos_y+-1*rotation ; 2*pos_x+-2*pos_y+1*rotation
+geo,scale,3f,51,5,6,-1*scale+-1*pos_x+1*pos_y+-1*rotation+1*aspect ; -1*scale+1*pos_y+1*rotation+-2*aspect ; -1*scale+1*pos_x+-2*pos_y+1*aspect
+geo,pos_x,f,71,5,2,-2*scale+2*pos_y+-1*aspect ; 2*scale+-2*pos_y+1*aspect
+geo,pos_x,2f,142,5,4,-2*scale+-2*pos_y+1*rotation ; -1*pos_y+2*rotation+-2*aspect ; 1*pos_y+-2*rotation+2*aspect
+geo,pos_y,f,136,5,4,-2*scale+-1*pos_x+1*pos_y+-1*aspect ; -2*scale+-1*rotation+2*aspect ; 2*scale+1*rotation+-2*aspect
+geo,pos_y,2f,272,5,2,-2*scale+2*pos_x+1*rotation ; 2*scale+-2*pos_x+-1*rotation
+geo,pos_y,3f,408,5,4,-2*scale+-1*pos_x+-1*pos_y+-1*aspect ; -1*pos_x+1*rotation+-3*aspect ; 1*pos_x+-1*rotation+3*aspect
+geo,rotation,f,164,5,2,-2*scale+-1*pos_y+2*aspect ; 2*scale+1*pos_y+-2*aspect
+geo,rotation,2f,328,5,2,-2*pos_x+1*pos_y+2*aspect ; 2*pos_x+-1*pos_y+-2*aspect
+geo,rotation,3f,492,5,6,-2*scale+-1*rotation+-2*aspect ; -1*pos_x+2*pos_y+1*rotation+1*aspect ; -1*pos_y+4*aspect
+geo,aspect,f,167,5,4,-2*scale+-1*pos_x+2*pos_y ; -2*scale+-1*pos_y+-1*rotation+1*aspect ; 2*scale+1*pos_y+1*rotation+-1*aspect
+geo,aspect,2f,334,5,2,-2*pos_x+1*pos_y+-2*rotation ; 2*pos_x+-1*pos_y+2*rotation
+geo,aspect,3f,501,5,6,-2*scale+-1*pos_y+-1*rotation+-1*aspect ; -1*pos_x+3*pos_y+1*rotation ; -1*pos_y+3*rotation+1*aspect
+photo,brightness,2f,272,4,2,-2*contrast+-1*blur+-1*rotation ; 2*contrast+1*blur+1*rotation
+photo,contrast,2f,34,4,4,-2*brightness+1*blur+1*rotation ; -1*brightness+2*blur+-1*zoom ; 1*brightness+-2*blur+1*zoom
+photo,contrast,3f,51,4,2,-1*contrast+-1*blur+1*rotation+1*zoom ; 1*contrast+1*blur+-1*rotation+-1*zoom
+photo,blur,2f,334,4,2,-1*brightness+-2*contrast+-1*zoom ; 1*brightness+2*contrast+1*zoom
+photo,brightness,f,136,5,4,-1*brightness+2*contrast+1*blur+1*rotation ; -2*contrast+2*blur+-1*zoom ; 2*contrast+-2*blur+1*zoom
+photo,brightness,2f,272,5,2,-2*contrast+2*rotation+1*zoom ; 2*contrast+-2*rotation+-1*zoom
+photo,brightness,3f,408,5,4,-1*brightness+-2*contrast+-1*blur+-1*rotation ; -3*blur+-1*rotation+1*zoom ; 3*blur+1*rotation+-1*zoom
+photo,contrast,f,17,5,4,-2*brightness+1*contrast+1*blur+1*rotation ; -1*brightness+-1*contrast+2*blur+-1*zoom ; 1*brightness+1*contrast+-2*blur+1*zoom
+photo,contrast,2f,34,5,4,-2*brightness+2*rotation+1*zoom ; -2*contrast+-1*blur+1*rotation+1*zoom ; 2*contrast+1*blur+-1*rotation+-1*zoom
+photo,contrast,3f,51,5,6,-2*brightness+-1*contrast+1*blur+1*rotation ; -1*brightness+1*contrast+-1*blur+1*rotation+1*zoom ; -1*brightness+1*contrast+2*blur+-1*zoom
+photo,blur,f,167,5,4,-2*brightness+2*contrast+1*rotation ; -1*brightness+-2*contrast+1*blur+-1*zoom ; 1*brightness+2*contrast+-1*blur+1*zoom
+photo,blur,2f,334,5,2,-1*brightness+2*rotation+2*zoom ; 1*brightness+-2*rotation+-2*zoom
+photo,blur,3f,501,5,6,-3*brightness+1*rotation+-1*zoom ; -1*brightness+-2*contrast+-1*blur+-1*zoom ; -1*brightness+1*blur+3*zoom
+photo,rotation,f,71,5,2,-2*brightness+2*contrast+1*blur ; 2*brightness+-2*contrast+-1*blur
+photo,rotation,2f,142,5,4,-2*brightness+-2*contrast+1*zoom ; -1*brightness+-2*blur+2*zoom ; 1*brightness+2*blur+-2*zoom
+photo,zoom,f,164,5,2,-1*brightness+-2*contrast+2*blur ; 1*brightness+2*contrast+-2*blur
+photo,zoom,2f,328,5,2,-1*brightness+-2*blur+2*rotation ; 1*brightness+2*blur+-2*rotation
+photo,zoom,3f,492,5,6,-2*brightness+-1*blur+1*rotation+-1*zoom ; -1*brightness+4*blur ; -2*contrast+-2*blur+-1*zoom
+orig,pos_y,2f,34,4,4,-1*scale+-1*hue+2*bg ; -1*pos_x+2*hue+-1*bg ; 1*pos_x+-2*hue+1*bg
+orig,pos_y,3f,51,4,2,-1*scale+-1*pos_x+1*pos_y+1*hue ; 1*scale+1*pos_x+-1*pos_y+-1*hue
+orig,hue,2f,334,4,2,-1*pos_x+-2*pos_y+-1*bg ; 1*pos_x+2*pos_y+1*bg
+orig,bg,2f,272,4,2,-1*scale+-2*pos_y+-1*hue ; 1*scale+2*pos_y+1*hue
+orig,scale,f,71,5,2,-2*pos_y+-1*hue+2*bg ; 2*pos_y+1*hue+-2*bg
+orig,scale,2f,142,5,4,-2*pos_x+2*hue+1*bg ; -1*pos_x+2*pos_y+2*bg ; 1*pos_x+-2*pos_y+-2*bg
+orig,pos_x,f,164,5,2,-2*pos_y+2*hue+-1*bg ; 2*pos_y+-2*hue+1*bg
+orig,pos_x,2f,328,5,2,-2*scale+2*hue+1*bg ; 2*scale+-2*hue+-1*bg
+orig,pos_x,3f,492,5,6,-1*scale+1*pos_x+1*hue+2*bg ; -1*pos_x+-2*pos_y+-2*hue ; -4*hue+1*bg
+orig,pos_y,f,17,5,4,-1*scale+-1*pos_y+-1*hue+2*bg ; -1*pos_x+-1*pos_y+2*hue+-1*bg ; 1*pos_x+1*pos_y+-2*hue+1*bg
+orig,pos_y,2f,34,5,4,-2*scale+-1*pos_x+2*bg ; -1*scale+-1*pos_x+2*pos_y+1*hue ; 1*scale+1*pos_x+-2*pos_y+-1*hue
+orig,pos_y,3f,51,5,6,-1*scale+-1*pos_x+-1*pos_y+1*hue+1*bg ; -1*scale+1*pos_y+-1*hue+2*bg ; -1*pos_x+1*pos_y+2*hue+-1*bg
+orig,hue,f,167,5,4,-1*scale+-2*pos_y+2*bg ; -1*pos_x+-2*pos_y+1*hue+-1*bg ; 1*pos_x+2*pos_y+-1*hue+1*bg
+orig,hue,2f,334,5,2,-2*scale+-2*pos_x+1*bg ; 2*scale+2*pos_x+-1*bg
+orig,hue,3f,501,5,6,-1*scale+1*pos_x+3*bg ; -3*pos_x+-1*hue+1*bg ; -1*pos_x+-2*pos_y+-1*hue+-1*bg
+orig,bg,f,136,5,4,-1*scale+-2*pos_y+-1*hue+1*bg ; -1*pos_x+-2*pos_y+2*hue ; 1*pos_x+2*pos_y+-2*hue
+orig,bg,2f,272,5,2,-2*scale+-1*pos_x+2*pos_y ; 2*scale+1*pos_x+-2*pos_y
+orig,bg,3f,408,5,4,-1*scale+-2*pos_y+-1*hue+-1*bg ; -1*scale+1*pos_x+-3*hue ; 1*scale+-1*pos_x+3*hue

@@ -1,0 +1,11 @@
+dominant,weak_amplitude_ratio,weak_factor_tagged_f,weak_snr_median,dominant_tagged_f
+additive_tanh,1.0,True,1.3539480624867557e+29,True
+additive_tanh,0.3,True,2.250000000000001e+28,True
+additive_tanh,0.1,True,2.500000000000004e+27,True
+additive_tanh,0.03,True,2.2500000000000078e+26,True
+additive_tanh,0.01,True,2.500000000000021e+25,True
+interacting,1.0,True,113219452.74660376,True
+interacting,0.3,True,10189527.730600823,True
+interacting,0.1,True,1132098.9718168525,True
+interacting,0.03,True,101866.63717725239,True
+interacting,0.01,True,11311.468325250851,True
