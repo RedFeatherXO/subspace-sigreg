@@ -27,6 +27,9 @@ and exact permutation tests over seeds. The findings are:
    without labels (ICA) is worse than none.
 5. A side result: a flip augmentation on the natural-image stream erases the corresponding position factor of the
    *synthetic* images in the shared encoder.
+6. Frequency tagging (each factor oscillates at its own frequency, read out by FFT per dimension) shows that factor
+   information is spread over many dimensions. Even an untrained network responds strongly to colour factors, so a
+   response alone does not show learning.
 
 **Keywords:** JEPA; LeJEPA; SIGReg; disentanglement; latent priors; subspaces; independent component analysis;
 negative result
@@ -106,8 +109,10 @@ distribution, and a cross-independence regulariser.
   on the intact z (preregistered) and with readers retrained without the silenced dims (robustness check).
 - **Few-shot readers:** ridge regression from 20 / 50 / 200 labels on raw z, on ICA-rotated z (no labels), on z
   aligned with 4,000 labels, and on h.
-- **Frequency tagging:** each factor is swept sinusoidally at its own frequency and per-dimension FFT power is
-  measured.
+- **Frequency tagging:** all five factors are swept sinusoidally *at the same time*, each at its own frequency
+  (scale 7, pos_x 11, pos_y 13, hue 17, background 23 cycles per sweep; 8 sweeps of 1,024 images). The FFT of every
+  dimension then shows which factor drives it: a peak at f means a roughly linear response, peaks only at 2f or 3f a
+  non-linear one (e.g. a response to |pos_x|). The idea is borrowed from frequency tagging in neuroscience.
 
 All criteria were written down before each run (`experiments_*/PREREG.md`). Arms are compared paired by seed with
 exact sign-permutation tests (5 seeds → 32 permutations, smallest one-sided p = 0.031).
@@ -189,11 +194,37 @@ flip augmentations (default: 5 seeds from run 22; other arms: 3 seeds).
 - Order that ICA finds without labels is worse than no order, in 25/25 models.
 - The unordered backbone h beats raw z at every label count. This matches the literature on the limited downstream
   benefit of disentanglement [3, 8, 9].
-- Frequency tagging showed no ICA axis that is more factor-specific than a random rotation. It also exposed a
-  pitfall: an *untrained* network already oscillates strongly with colour factors. An untrained net is therefore no
-  valid null model for "the network has learned this factor".
+### 3.4 Frequency tagging: which dimensions respond to which factor? (run 23)
 
-### 3.4 Augmentations erase position across data types (run 24)
+![Figure 3](docs/figures/fig3_fft.png)
+
+**Figure 3:** Frequency tagging on z. **(a)** Share of the 256 dimensions whose FFT shows a peak at the factor's own
+frequency. **(b)** Number of dimensions that respond only at the 2nd or 3rd harmonic (a non-linear response). Blue
+dots: the 25 trained run-22 models (black tick = median). Open diamond: the same network with random weights. A
+dimension counts as responding if its peak exceeds an SNR of 10 in at least 6 of 8 sweeps.
+
+The method works as an instrument. On DINOv2 features it places peaks exactly on the tagged frequencies, and
+random projections or raw pixels show none. On our models it gives four results:
+
+- **Responses are spread out, not localised.** In a trained z, 42 % of all dimensions respond to the background and
+  27 % to hue, but only 5–7 % to scale and pos_x and 1 % to pos_y. No small group of "factor dimensions" exists.
+  This matches the redundancy found in Section 3.2.
+- **An untrained network responds even more strongly** (background 90 %, hue 51 %). A changing colour changes almost
+  every pixel, so random features follow it. Training *reduces* the colour response of z. Responding to a factor is
+  therefore not evidence that the network has *learned* it.
+- **No order without labels.** ICA components of z are not more factor-specific than random rotations of the same
+  whitened space (per-model p = 0.28–1.0).
+- **Non-linear codes.** pos_x appears mainly at the harmonics (≈ 94 dims at 2f/3f against ≈ 7 % at f). This fits the
+  finding that h encodes the distance from the centre, |pos_x|, but not the sign. The untrained network shows even more
+  pos_x harmonics (198 dims), so this pattern comes from the architecture and the pixels, not from training. Scale
+  shows no harmonics at all. The hypothesis that scale is hidden in a non-linear code was not supported.
+
+**A methodological pitfall.** The preregistered threshold was the 99th percentile over two null models: shuffled
+time order and the untrained network. Because the untrained network reacts so strongly, that threshold reached an SNR
+of 6,505, and *no* dimension passed. All numbers above therefore use only the shuffled-order null (SNR 10), a
+threshold chosen after the fact. An untrained net is no valid null model for "the network has learned this factor".
+
+### 3.5 Augmentations erase position across data types (run 24)
 
 h never encodes the *sign* of the horizontal shape position (R² ≈ 0.00). Training with *vertical* instead of
 horizontal flips on the CIFAR stream removes the vertical position of the shapes from h as well: pos_y drops from
@@ -204,7 +235,7 @@ Removing the horizontal flip, however, does **not** restore pos_x. An earlier sh
 pos_y but not pos_x, even with transposed images. The pos_x gap is therefore tied to the factor, not to the image axis
 or to the augmentation, and remains unexplained. A code-level audit of the data and δ path would be the next step.
 
-### 3.5 Scale-up
+### 3.6 Scale-up
 
 With a ViT-S/16 at 96 px (2 seeds, older alignment metric), the uniform subspace aligned better than the baseline
 (0.25 vs 0.10 at 40k steps). The CIFAR cost stayed at about 11 points. With n = 2 no exact test can reach p < 0.05,
