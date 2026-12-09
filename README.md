@@ -260,14 +260,6 @@ file against the literature. Its verdict was that nothing here is reliably new t
 all known. The combination "per-axis target distribution inside SIGReg" appears to be unpublished. Its outcome is a
 negative result consistent with [6].
 
-**Methodological lessons** (all known in principle, but visible here):
-- Manipulation checks caught two silent bugs: a wrong world assignment and a metric computed on the wrong column.
-- PCA fitted on test data inflated a result from R² 0.001 to 0.54.
-- Lesion tests with fixed readers are confounded by collinearity [16].
-- With 2–3 seeds, exact tests cannot reach p < 0.05, so "seed-stable" means only "same direction".
-- Result summaries written by AI assistants overstated findings several times ("robustly confirmed", "causal
-  evidence"). A separate correction pass was necessary.
-
 ---
 
 ## 5 Limitations
