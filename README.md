@@ -160,8 +160,15 @@ Results against the preregistered criteria:
   the silenced dims, the subspace carries no exclusive information. Removing it costs 0.004 R², the same as a random
   slice.
 
-The only arm with a real gain is the **free subspace without any prior**: +0.066 MCC (5/5 seeds, p = 0.031) at no
-CIFAR cost. It too holds a better-sorted *copy* of the information, not an exclusive area. Earlier runs confirm the
+The **free subspace without any prior** has the highest MCC: +0.066 over the baseline (5/5 seeds, p = 0.031), at no
+CIFAR cost. This is not better sorting of all factors. Almost the whole gain comes from one factor: the matched
+correlation with the background rises from 0.30 to 0.65, while scale, position and hue barely change. About 9 of the
+16 dims correlate with the background at |r| > 0.5, and the subspace is strongly heavy-tailed (kurtosis +4.2).
+
+A plausible reading (not tested separately): without the isotropy pressure of SIGReg on the shapes rows, the subspace
+follows the largest source of variation in the shapes images. That is the background colour, which fills most of
+the image. The result resembles a principal-component direction, not a disentangled code. The subspace holds
+redundant copies of one factor, not an exclusive area. Earlier runs confirm the
 redundancy: with MLP probes, hue and background are readable with R² ≈ 1.0 both from the prior-shaped dims and from
 the free dims. A regulariser that enforces independence between the two (run 21) could not remove the copy.
 
