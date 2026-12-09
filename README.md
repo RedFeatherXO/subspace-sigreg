@@ -16,20 +16,20 @@ We implemented the idea in a small ViT-based LeJEPA trained jointly on CIFAR-10 
 five known factors (scale, x/y position, hue, background). We ran 24 experiment series with preregistered criteria
 and exact permutation tests over seeds. The findings are:
 
-1. Some per-axis prior is needed to stop a dedicated subspace from collapsing. This is the known anti-collapse role
-   of the regulariser.
-2. Matching the prior's shape to the true factor distribution does **not** improve factor alignment
-   (p = 0.49 and p = 0.79).
+1. In the earlier 5-dim setup, a dedicated subspace without any prior collapsed; any per-axis prior prevented this.
+   This is the known anti-collapse role of the regulariser. In the final setup (run 22), where the subspace's CIFAR
+   rows were pinned, a subspace without prior did not collapse.
+2. Matching the prior's shape to the true factor distribution gave **no detectable** improvement in factor alignment
+   (p = 0.49 and p = 0.79). The test had limited power (see Limitations).
 3. A data-type-routed, prior-shaped subspace does **not** become a specialised area. It holds a *redundant copy* of
-   information that is also present elsewhere in the representation. It also costs 5–6 points of CIFAR-10
+   information that is also present elsewhere in the representation. It also costs 4.7–6.0 points of CIFAR-10
    linear-probe accuracy (p = 0.031, 5/5 seeds).
-4. Axis-aligned order would help a reader with very few labels, but only if labels supply that order. Order found
-   without labels (ICA) is worse than none.
+4. No benefit of order could be obtained without labels: axes found by ICA are worse than raw z. Aligning z with
+   4,000 extra labels helps a few-shot reader, but that is the value of the extra labels, not of order.
 5. A side result: a flip augmentation on the natural-image stream erases the corresponding position factor of the
    *synthetic* images in the shared encoder.
-6. Frequency tagging (each factor oscillates at its own frequency, read out by FFT per dimension) shows that factor
-   information is spread over many dimensions. Even an untrained network responds strongly to colour factors, so a
-   response alone does not show learning.
+6. A frequency-tagging analysis (each factor oscillates at its own frequency, read out by FFT per dimension) was
+   inconclusive: the chosen frequencies leak into each other and produce intermodulation on target bins.
 
 **Keywords:** JEPA; LeJEPA; SIGReg; disentanglement; latent priors; subspaces; independent component analysis;
 negative result
@@ -62,9 +62,9 @@ studied [5]. Two 2026 works are directly related:
 
 **Contributions.**
 1. A per-axis, distribution-shaped variant of SIGReg (Epps–Pulley test per axis) for a routed subspace.
-2. A preregistered evaluation across 24 series that isolates collapse prevention, prior matching, data-type routing,
-   redundancy, and the value of order.
-3. An honest map of which effects are real and which are already known.
+2. An evaluation across 24 series, mostly preregistered, that separately tests collapse prevention, prior matching,
+   data-type routing, redundancy, and the value of order.
+3. A map of which effects were observed here and which of them are already known.
 
 ¹ *The idea arose in conversation while learning about LeJEPA. The thought that "the brain is not normally
 distributed" turned into the question whether a distribution could act as a specialty.*
@@ -111,28 +111,36 @@ distribution, and a cross-independence regulariser.
   aligned with 4,000 labels, and on h.
 - **Frequency tagging:** all five factors are swept sinusoidally *at the same time*, each at its own frequency
   (scale 7, pos_x 11, pos_y 13, hue 17, background 23 cycles per sweep; 8 sweeps of 1,024 images). The FFT of every
-  dimension then shows which factor drives it: a peak at f means a roughly linear response, peaks only at 2f or 3f a
-  non-linear one (e.g. a response to |pos_x|). The idea is borrowed from frequency tagging in neuroscience.
+  dimension was meant to show which factor drives it. The idea is borrowed from frequency tagging in neuroscience.
+  This analysis turned out to be flawed (Section 3.4).
 
-All criteria were written down before each run (`experiments_*/PREREG.md`). Arms are compared paired by seed with
-exact sign-permutation tests (5 seeds → 32 permutations, smallest one-sided p = 0.031).
+For the main runs, criteria were written down before the run (`experiments_*/PREREG.md`). Several analyses were added
+or changed afterwards; they are marked as *post hoc* below. Arms are compared paired by seed with exact
+sign-permutation tests (5 seeds → 32 permutations, smallest one-sided p = 0.031). No correction for multiple
+comparisons was applied.
 
 ---
 
 ## 3 Results
 
-### 3.1 A prior is needed, but its shape does not matter
+### 3.1 Earlier setup: a prior prevents collapse, its shape showed no detectable effect
 
-Without any prior, the dedicated subspace collapses onto a few heavy-tailed axes (excess kurtosis +67 to +120). Factor
-alignment then drops (p = 0.018). Any prior prevents this.
+In the earlier 5-dim setup (runs 17–20, no pinning of CIFAR rows), the dedicated subspace collapsed without any prior
+onto a few heavy-tailed axes (excess kurtosis +67 to +120), and factor alignment dropped (p = 0.018, 3 vs 5 seeds).
+Any prior prevented this. In run 22 the free subspace did not collapse in this way (Section 3.2), so this finding
+depends on the setup.
 
-Matching the prior's shape to the true factor distribution, however, brings nothing:
-- Laplace-world, matched vs uniform prior: +0.015 MCC, p = 0.49 (run 18). With δ-conditioned predictor: p = 0.79
+Matching the prior's shape to the true factor distribution showed no detectable benefit:
+- Laplace world, matched vs uniform prior: +0.015 MCC, p = 0.49 (run 18). With δ-conditioned predictor: p = 0.79
   (run 18b).
-- A Gaussian target is as good as a uniform one (p = 0.91).
+- A Gaussian target did not differ from a uniform one (p = 0.91).
+- One comparison went the other way: in the *uniform* world, the mixed prior beat the uniform prior (p = 0.048
+  without δ, p = 0.016 with δ). Run 18b part 1 reused the same seeds, so this is not an independent replication, and
+  in run 20 the difference reversed (0.319 vs 0.355). We treat it as unconfirmed.
 
-The earlier impression that matching helped came from runs in which only the *labels*, not the rendered images,
-followed a Laplace distribution.
+Non-significant results here mean "no effect detected", not "no effect": with 5 seeds and the weak Laplace
+manipulation (see Limitations), small effects would be missed. The earlier impression that matching helped came from
+runs in which only the *labels*, not the rendered images, followed a Laplace distribution.
 
 ### 3.2 The original idea: a data-type-routed subspace (run 22)
 
@@ -158,8 +166,8 @@ Results against the preregistered criteria:
 - **P4 (lesion shows a specialised area):** formally met, but not robust. Silencing the uniform subspace hurt a
   *fixed* linear reader about twice as much as a random slice (5/5 seeds). That reader, however, collapses for *any*
   lesion, because the dimensions of z are strongly collinear. With an MLP reader, or with a reader retrained without
-  the silenced dims, the subspace carries no exclusive information. Removing it costs 0.004 R², the same as a random
-  slice.
+  the silenced dims (post hoc), the subspace carries no exclusive information. Removing it costs about 0.004 R²,
+  about the same as a random slice (0.003).
 
 The **free subspace without any prior** has the highest MCC: +0.066 over the baseline (5/5 seeds, p = 0.031), at no
 CIFAR cost. This is not better sorting of all factors. Almost the whole gain comes from one factor: the matched
@@ -189,70 +197,83 @@ flip augmentations (default: 5 seeds from run 22; other arms: 3 seeds).
 | z aligned with 4,000 labels | **0.45** | 0.50 | 0.52 |
 | h (backbone) | 0.26 | 0.37 | **0.56** |
 
-- With 20 labels, axis-aligned z reads hue and background at R² ≈ 0.98, against 0.26 for raw z. Order is therefore
-  valuable *when it is given*.
-- Order that ICA finds without labels is worse than no order, in 25/25 models.
-- The unordered backbone h beats raw z at every label count. This matches the literature on the limited downstream
-  benefit of disentanglement [3, 8, 9].
-### 3.4 Frequency tagging: which dimensions respond to which factor? (run 23)
+- **Order could not be obtained without labels.** The one reader that uses no labels for its ordering, a single ICA
+  axis, is worse than raw z in 25/25 models. ICA does not find factor axes in z.
+- **The "aligned z" row is not a fair test of order.** Its rotation was fitted with 4,000 labels. At n = 20 it
+  therefore uses about 200 times more labels than the raw-z reader. Its advantage (hue and background at R² ≈ 0.98
+  against 0.26) mainly shows the value of those extra labels. It is an upper bound, not evidence that order learned
+  by the model would help.
+- **h vs z says nothing about order.** Neither h nor z is ordered. h is read better than z because the projector
+  discards information, a known effect of projector heads [14].
+- Taken together, run 23 found no benefit of order that the model could provide by itself. This is consistent with
+  the reported limited downstream benefit of disentangled representations [3, 8, 9].
 
-![Figure 3](docs/figures/fig3_fft.png)
+### 3.4 Frequency tagging: inconclusive because of a design flaw (run 23)
 
-**Figure 3:** Frequency tagging on z. **(a)** Share of the 256 dimensions whose FFT shows a peak at the factor's own
-frequency. **(b)** Number of dimensions that respond only at the 2nd or 3rd harmonic (a non-linear response). Blue
-dots: the 25 trained run-22 models (black tick = median). Open diamond: the same network with random weights. A
-dimension counts as responding if its peak exceeds an SNR of 10 in at least 6 of 8 sweeps.
+We tried to find out which dimensions respond to which factor by letting all five factors oscillate at the same time,
+each at its own frequency, and reading every dimension's FFT. An independent review of this analysis found three
+problems, and a follow-up check confirmed that they change the results:
 
-The method works as an instrument. On DINOv2 features it places peaks exactly on the tagged frequencies, and
-random projections or raw pixels show none. On our models it gives four results:
+- **Leakage between neighbouring frequencies.** Several tagged frequencies and their harmonics sit in adjacent FFT
+  bins (e.g. pos_x 2f = 22 next to background 23; pos_x 3f = 33 next to hue 2f = 34). With the Hann window, a strong
+  background response leaks into the pos_x harmonic bins. In a simulation, a dimension that responds only to the
+  background was counted as a "pos_x harmonic" response.
+- **Intermodulation.** When a dimension combines two factors non-linearly, sum and difference frequencies appear.
+  Some land exactly on target bins, e.g. 2·hue − background = 11 (the pos_x frequency) and 2·background − scale = 39
+  (pos_y 3f).
+- **The preregistered null was implemented wrongly.** The untrained-network "null" was computed on the unshuffled
+  sweeps, so it contained real stimulus responses. Its 99th percentile (SNR 6,505) was a signal level, not a noise
+  level, and nothing passed it.
 
-- **Responses are spread out, not localised.** In a trained z, 42 % of all dimensions respond to the background and
-  27 % to hue, but only 5–7 % to scale and pos_x and 1 % to pos_y. No small group of "factor dimensions" exists.
-  This matches the redundancy found in Section 3.2.
-- **An untrained network responds even more strongly** (background 90 %, hue 51 %). A changing colour changes almost
-  every pixel, so random features follow it. Training *reduces* the colour response of z. Responding to a factor is
-  therefore not evidence that the network has *learned* it.
-- **No order without labels.** ICA components of z are not more factor-specific than random rotations of the same
-  whitened space (per-model p = 0.28–1.0).
-- **Non-linear codes.** pos_x appears mainly at the harmonics (≈ 94 dims at 2f/3f against ≈ 7 % at f). This fits the
-  finding that h encodes the distance from the centre, |pos_x|, but not the sign. The untrained network shows even more
-  pos_x harmonics (198 dims), so this pattern comes from the architecture and the pixels, not from training. Scale
-  shows no harmonics at all. The hypothesis that scale is hidden in a non-linear code was not supported.
+**The follow-up check (post hoc):** with a rectangular instead of a Hann window, which removes the leakage between
+bins at integer frequencies but not the intermodulation, the share of dimensions responding to scale rose from about
+5 % to 37 %, and to pos_x from about 6 % to 38 %. Results that move this much with the window choice cannot be
+interpreted. We therefore draw **no conclusions** about which dimensions encode which factor from this analysis. An
+earlier draft of this section did; it was withdrawn.
 
-**A methodological pitfall.** The preregistered threshold was the 99th percentile over two null models: shuffled
-time order and the untrained network. Because the untrained network reacts so strongly, that threshold reached an SNR
-of 6,505, and *no* dimension passed. All numbers above therefore use only the shuffled-order null (SNR 10), a
-threshold chosen after the fact. An untrained net is no valid null model for "the network has learned this factor".
+Two observations hold under both windows but are descriptive only: an untrained network (n = 1) has at least as many
+dimensions responding to the colour factors as the trained ones, so a response to a factor is not evidence that the
+network has *learned* it; and responses are spread over many dimensions rather than concentrated in a few.
+
+A sound version would choose frequencies so that no harmonic lies within ±3 bins of another target bin and no
+low-order intermodulation product hits a target bin, sweep each factor alone as a control, and compute the null on
+shuffled sweeps. The approach is not new: frequency tagging and intermodulation analysis are standard in vision
+neuroscience [17], and SSVEP-style flicker has been applied to artificial neural networks [18]. Tagging several
+*generative factors* at once as a disentanglement probe may not have been published, but our implementation is not a
+valid test of it.
 
 ### 3.5 Augmentations erase position across data types (run 24)
 
-h never encodes the *sign* of the horizontal shape position (R² ≈ 0.00). Training with *vertical* instead of
+In none of the models measured here did h encode the *sign* of the horizontal shape position (R² ≈ 0.00). Training with *vertical* instead of
 horizontal flips on the CIFAR stream removes the vertical position of the shapes from h as well: pos_y drops from
-0.83 to 0.01 (3/3 seeds), even though the shapes themselves are never flipped. The invariance learned on one data type
-transfers to the other through the shared encoder.
+0.83 to 0.01 (3/3 seeds), even though the shapes themselves are never flipped. In this setup, the invariance learned
+on one data type transferred to the other through the shared encoder.
 
 Removing the horizontal flip, however, does **not** restore pos_x. An earlier shapes-only run (run 19) also learned
-pos_y but not pos_x, even with transposed images. The pos_x gap is therefore tied to the factor, not to the image axis
-or to the augmentation, and remains unexplained. A code-level audit of the data and δ path would be the next step.
+pos_y but not pos_x, even with transposed images (that run used a different, δ-conditioned code path). The pos_x
+gap is therefore not explained by the image axis or by the flip augmentation. Its cause remains open. A code-level audit of the data and δ path would be the next step.
 
 ### 3.6 Scale-up
 
 With a ViT-S/16 at 96 px (2 seeds, older alignment metric), the uniform subspace aligned better than the baseline
-(0.25 vs 0.10 at 40k steps). The CIFAR cost stayed at about 11 points. With n = 2 no exact test can reach p < 0.05,
-and the effect did not replicate in run 22, so we treat it as unconfirmed.
+(0.25 vs 0.10 at 40k steps). The CIFAR cost stayed at about 11 points. With n = 2 no exact test can reach p < 0.05.
+Run 22 (smaller model, new metric) showed no such gain, but it was not a replication of this setup, so the scale-up
+result is unconfirmed either way.
 
 ---
 
 ## 4 Discussion
 
-**What did not work, and why that is expected.** The core hypothesis was that the shape of a latent distribution plus
-routing by data type creates specialised areas. It did not hold. The theory explains why:
+**What did not work, and why that is plausible.** The core hypothesis was that the shape of a latent distribution
+plus routing by data type creates specialised areas. In this setup it did not hold. Known theory offers plausible
+reasons (we did not test them directly):
 - A per-axis marginal constrains each axis but not which mixture of factors lands on it. Identifiability via
   non-Gaussianity [4] requires the true sources to be non-Gaussian *and* mixed linearly, which is not the case for
   rendered images.
-- For LeJEPA specifically, [6] shows the Gaussian is the distribution under which latent recovery works.
-- A network optimised end to end has no reason to store information exclusively in one place. Redundancy is the
-  default [10].
+- For LeJEPA specifically, [6] shows that, for worlds with stationary additive-noise dynamics, the Gaussian is the
+  unique latent distribution under which linear recovery of the latent variables works.
+- A network optimised end to end has no built-in reason to store information exclusively in one place; distributed,
+  redundant codes are common [10].
 
 **Independent review.** An independent reviewer agent, which took no part in the experiments, checked every result
 file against the literature. Its verdict was that nothing here is reliably new to science. Collapse prevention [11],
@@ -265,7 +286,10 @@ negative result consistent with [6].
 ## 5 Limitations
 
 - Small model (ViT-Tiny), short runs (5.6k steps), one synthetic dataset with five factors.
-- 3–5 seeds per arm; the scale-up used 2 seeds.
+- 3–5 seeds per arm; the scale-up used 2 seeds. Many tests were run without correction for multiple comparisons, so
+  single p-values near 0.05 should be read with caution.
+- Several analyses (lesion robustness check, part of the few-shot design) were chosen after seeing data. The
+  frequency-tagging analysis was flawed and is reported only as such.
 - In the Laplace world the scale factor varied by only 0.3–0.5 px in the image, so the matching test rests mostly on
   the background factor.
 - The brain analogy motivated the idea; it is not a tested claim.
@@ -316,3 +340,5 @@ Their outputs are in `experiments_lauf22/posthoc/` and `experiments_lauf23/resul
 [14] F. Bordes et al. *Guillotine Regularization: Why removing layers is needed to improve generalization in Self-Supervised Learning.* 2022. [arXiv:2206.13378](https://arxiv.org/abs/2206.13378)
 [15] T. Xiao et al. *What Should Not Be Contrastive in Contrastive Learning.* ICLR 2021. [arXiv:2008.05659](https://arxiv.org/abs/2008.05659)
 [16] J. Hewitt, P. Liang. *Designing and Interpreting Probes with Control Tasks.* EMNLP 2019. [arXiv:1909.03368](https://arxiv.org/abs/1909.03368)
+[17] A. Norcia et al. *The steady-state visual evoked potential in vision research: A review.* Journal of Vision 15(6), 2015. [PubMed](https://pubmed.ncbi.nlm.nih.gov/26024451/)
+[18] E. Böge et al. *Adapting the Biological SSVEP Response to Artificial Neural Networks.* 2024. [arXiv:2411.10084](https://arxiv.org/abs/2411.10084)
