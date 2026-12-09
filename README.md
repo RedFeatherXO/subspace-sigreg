@@ -28,10 +28,6 @@ and exact permutation tests over seeds. The findings are:
 5. A side result: a flip augmentation on the natural-image stream erases the corresponding position factor of the
    *synthetic* images in the shared encoder.
 
-An independent literature review found no result here that is new to science. Every positive finding is an instance of
-a known effect. The project is published as a clean, reproducible **negative result** and as a worked example of
-iterative, preregistered small-scale research.
-
 **Keywords:** JEPA; LeJEPA; SIGReg; disentanglement; latent priors; subspaces; independent component analysis;
 negative result
 
